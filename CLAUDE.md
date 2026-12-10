@@ -18,7 +18,8 @@ Este vault es la fuente de verdad del proyecto final **SecureVault** (Aspectos d
 | cada control de seguridad y su estado; matriz OWASP | `diseno/seguridad.md` |
 | tablas y usuario de menor privilegio | `diseno/base-datos.md` |
 | entregables, pruebas y evidencias | `diseno/entregables.md` |
-| qué vimos en clase y cómo trabaja el maestro | `curso/curso.md`, `curso/contenido/`, `curso/actividades/` |
+| qué vimos en clase y cómo trabaja el maestro | `curso/curso.md`, `curso/contenido/`, `curso/actividades/`, `curso/material/` |
+| buenas prácticas extra (otro curso, **no es requisito**; avisar a Angel antes de usarlas) | `curso-programacion-segura/ps-curso.md` |
 | si algo ya se decidió | `python3 herramientas/ver.py decisiones [ID, tema o texto]` |
 | dudas sin resolver | `python3 herramientas/ver.py preguntas [...]` |
 | trabajo pendiente | `python3 herramientas/ver.py tareas [...]` |

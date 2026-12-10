@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-10 (Eminus: Contenido, 19 actividades con Descripción y Entrega; Exámenes y Foros vacíos; PDF y zip de clase sin leer)
+verificado: 2026-12-10 (Eminus: Contenido, 19 actividades, Exámenes y Foros vacíos; presentaciones C01–C21 y código de ejemplo leídos)
 ---
 # Curso: Aspectos de Seguridad para el Desarrollo de Software
 
@@ -10,9 +10,10 @@ Aquí va lo recopilado de Eminus para saber qué vimos y cómo espera el maestro
 
 ## Dónde va cada cosa
 - `curso/ProyectoFinal.pdf`: definición original del proyecto (convertida en E-01…E-40).
-- `curso/contenido/`: una nota por tema (`tema-NN-titulo.md`).
+- `curso/contenido/`: una nota por tema (`tema-NN-titulo.md`), 25 en total.
+- `curso/material/`: copia de las presentaciones C01–C21 y del código de ejemplo ([[material-de-clase]]).
 - `curso/actividades/`: una nota por actividad (`act-NN-titulo.md`), 19 en total.
-- Los archivos descargados (PDF, código) van junto a su nota con el mismo prefijo. **Todavía ninguno**: ver "Falta".
+- Curso relacionado, solo como referencia extra: [[ps-curso]] (Programación Segura).
 
 ## Entrega del proyecto final (aviso del maestro en Eminus)
 - **Viernes 11/dic/2026, revisión presencial en el Aula 105. Nuestro equipo es el 1, a las 5:00 p. m.:** Aguilar Hernández Angel Gabriel, Prior Hernández José Eduardo y Rodríguez Espinosa Angel de Jesús. Hay que llegar **10 minutos antes** para instalar y desplegar las apps.
@@ -20,9 +21,11 @@ Aquí va lo recopilado de Eminus para saber qué vimos y cómo espera el maestro
 - Además del visto bueno del maestro en la revisión, hay que **subir a Eminus todos los entregables** (E-40) para que la entrega cuente.
 - Deben ir **todos los integrantes**. Quien falte reprueba, y si falta su funcionalidad el equipo también puede reprobar.
 - Si no se cumple, se va a extraordinario (con pago de arancel).
-- Calificaciones de parciales (aviso del maestro): Angel sacó 7 y 7.1, **exento** del ordinario. Para exentar hacía falta promedio ≥ 6.5 sin reprobar parcial.
+- Según el aviso de calificaciones de parciales, Angel está **exento** del examen ordinario (hacía falta promedio ≥ 6.5 sin reprobar parcial).
 
 ## Lo que espera el maestro (resumen)
+**Evaluación (C01):** examen 20 %, actividades 30 %, **proyecto 25 %**, **exposición del proyecto 25 %**. Para aprobar no hay que reprobar parciales y hay que entregar el proyecto en tiempo y forma.
+
 Deducido de los enunciados de las 19 actividades; ninguna tiene rúbrica en Eminus y no hay calificaciones ni retroalimentación publicadas por actividad.
 
 **Formato de entrega**
@@ -46,11 +49,11 @@ Deducido de los enunciados de las 19 actividades; ninguna tiene rúbrica en Emin
 - Bitácoras con **integridad verificable**, **logger de dominio** y sin datos confidenciales (Act 17).
 - Trazabilidad como cuarto pilar (CIA-T, Act 02).
 
-**Herramientas y código que usa en clase:** Java 8 + JavaFX + consola, sockets, **TLS con `SSLServerSocket` y keystore PKCS12 de `keytool`** ([[tema-09-tls-en-sockets-java]]), **Gson 2.9**, **MySQL Connector/J 8.0**, **javax.mail** (`EmailService.java`), **`JwtUtil.java`**, ejercicio **Banco 5T** (PSK + HMAC), Kali Linux y Wireshark.
+**Herramientas y código que usa en clase:** Java 8 + JavaFX + consola, sockets, **TLS con `SSLServerSocket` y keystore PKCS12 de `keytool`** ([[tema-24-tls-en-sockets-java]]); el código de ejemplo enseña el cómo, pero trae malas prácticas que no hay que copiar ([[tema-25-codigo-de-ejemplo-del-maestro]]), **Gson 2.9**, **MySQL Connector/J 8.0**, **javax.mail** (`EmailService.java`), **`JwtUtil.java`**, ejercicio **Banco 5T** (PSK + HMAC), Kali Linux y Wireshark.
 
 ## Actividades no entregadas por Angel
 Act 02 (CIA-T), Act 09 (Banco 5T, código), Act 13 (laboratorio, 2 pts) y la de integrantes del equipo (basta con que la suba uno). **Act 18 sigue abierta hasta el 11/dic 23:45.** Angel pidió no preparar respuestas por ahora (10/dic).
 
 ## Falta
-- Leer los PDF y zip de clase (C01…C22, `MaterialPrimerParcial.zip`, `SegundoParcial.zip`) y el código de ejemplo (`JwtUtil.java`, `EmailService.java`, `ServidorBancoTSLJWT.java`, `ClienteAppTSLBanco5T.java`). Desde Claude no se pudieron descargar. Hay que bajarlos de Eminus a mano y ponerlos junto a su nota en `curso/contenido/`.
-- Las entregas de Angel (sus PDF) tampoco se leyeron; solo se anotó el nombre del archivo.
+- C22 (virtualización y recuperación) y `OWASP.pdf`: solo vienen adjuntos a actividades y no se bajaron. Son poco relevantes para el proyecto.
+- Las entregas de Angel (sus PDF) no se leyeron; solo se anotó el nombre del archivo.
