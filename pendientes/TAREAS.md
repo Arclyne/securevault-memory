@@ -7,7 +7,7 @@ verificado: 2026-12-10
 Cada tarea es un archivo en `pendientes/tareas/`.
 
 - Ver: `python3 herramientas/ver.py tareas [ID, grupo o texto]`
-- Crear: `python3 herramientas/nuevo.py tarea "Título" --grupo ahora` (grupos: `ahora`, `construir`, `documentar`, `probar`). `responsable:` en el encabezado dice quién la hace.
+- Crear: `python3 herramientas/nuevo.py tarea "Título" --grupo ahora` (grupos: `ahora`, `construir`, `documentar`, `probar`, `proyecto`). `responsable:` en el encabezado dice quién la hace.
 - Terminar: borrar el archivo y anotarlo en la bitácora.
 
 ## Elecciones de Claude sin aprobar
