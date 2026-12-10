@@ -16,7 +16,7 @@ Valen hasta que Angel o José las cambien.
 - Carpetas del repo de código y ruta local en `.codigo` (D-003a).
 
 ## Fases
-1. Contexto: vault + curso de Eminus (T-01a).
+1. Contexto: vault + curso de Eminus (hecho; falta leer el material, T-04a).
 2. Esqueleto: repo de código y script SQL (T-02a).
 3. Controles de [[seguridad]], uno por uno, probando cada uno.
 4. Documentación y las 3 pruebas de [[entregables]].

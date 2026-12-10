@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-10 (PDF del proyecto; nada entregado)
+verificado: 2026-12-10 (PDF del proyecto y aviso de entrega en Eminus; nada entregado)
 ---
 # Entregables y evidencias
 
@@ -18,4 +18,4 @@ Fecha: **11 de diciembre de 2026** (E-40). Una fila por entregable; se marca cua
 | Prueba de tampering de bitácora | E-36 | por definir | falta |
 | Prueba de no repudio / token | E-37 | por definir | falta |
 
-Formato y plantilla de los documentos: revisar en [[curso]] lo que el maestro pidió en actividades anteriores.
+Formato y plantilla de los documentos: ver "Lo que espera el maestro" en [[curso]]. Las pruebas siguen el formato del laboratorio de la Act 13. Revisión presencial: 11/dic, 5:00 p. m., Aula 105 (equipo 1). Además hay que subir todo a Eminus.

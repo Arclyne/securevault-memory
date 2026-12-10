@@ -1,6 +1,6 @@
 ---
 tipo: estado
-verificado: 2026-12-10 (vault recién creado; no hay código ni documentos)
+verificado: 2026-12-10 (vault y curso recopilado; no hay código ni documentos)
 ---
 # Estado
 
@@ -11,11 +11,13 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
 ## Existe
 - Este vault con los requisitos del maestro como E-01…E-40 ([[proyecto-final]]) y el diseño sembrado desde el PDF ([[arquitectura]], [[seguridad]], [[base-datos]], [[entregables]]).
 
+- Lo recopilado del curso en Eminus: 15 temas, 19 actividades y lo que espera el maestro, con la cita del 11/dic, 5:00 p. m., Aula 105 ([[curso]]).
+
 ## No existe todavía
 - Código de los tres módulos (repo `Arclyne/securevault` creado vacío, D-003a; T-02a).
 - Script SQL.
 - Documentación de ingeniería y de seguridad, y las tres pruebas.
-- Lo recopilado del curso en Eminus (T-01a).
+- El material de clase de Eminus descargado y leído (T-04a).
 
 ## Probado
 - Nada del sistema.
