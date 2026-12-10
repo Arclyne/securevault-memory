@@ -9,6 +9,7 @@ verificado: 2026-12-10 (Angel)
 | clave | letra | persona | computadora | papel |
 |---|---|---|---|---|
 | angel | a | Angel (GitHub Arclyne) | Mac de Angel | dueño del repo, equipo |
-| jose | j | José (GitHub por confirmar, Q-01a) | por confirmar | equipo |
+| jose | j | José (GitHub poijn23) | por confirmar | equipo |
+| espinosa | e | Angel Espinosa (GitHub por confirmar) | por confirmar | equipo |
 
 Clave reservada que no es persona: `resumen` (bitácoras resumidas de varias personas).

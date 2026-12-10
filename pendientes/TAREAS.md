@@ -13,7 +13,7 @@ Cada tarea es un archivo en `pendientes/tareas/`.
 ## Elecciones de Claude sin aprobar
 Valen hasta que Angel o José las cambien.
 - Estructura del vault copiada de `Arclyne/pinguino-memory` (D-001a).
-- Código en repo aparte con ruta local en `.codigo` (Q-02a).
+- Carpetas del repo de código y ruta local en `.codigo` (D-003a).
 
 ## Fases
 1. Contexto: vault + curso de Eminus (T-01a).

@@ -8,7 +8,7 @@ Fecha: **11 de diciembre de 2026** (E-40). Una fila por entregable; se marca cua
 
 | Entregable | Requisito | Dónde vive | Estado |
 |---|---|---|---|
-| Script de BD con datos | E-27…E-29, E-40 | repo de código (Q-02a) | falta |
+| Script de BD con datos | E-27…E-29, E-40 | `Arclyne/securevault` (D-003a) | falta |
 | Código Cliente / Consola / Core | E-13…E-26 | repo de código | falta |
 | Diagrama de casos de uso | E-30 | por definir | falta |
 | Descripción de casos de uso | E-31 | por definir | falta |
