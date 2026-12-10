@@ -1,0 +1,59 @@
+# SecureVault — memoria compartida del proyecto
+
+Este vault es la fuente de verdad del proyecto final **SecureVault** (Aspectos de Seguridad para el Desarrollo de Software, Mtro. Ramón Gómez Romero, entrega 11 dic 2026). Lo comparten Angel y José, cada uno con su Claude, y se sincroniza por GitHub (`Arclyne/securevault-memory`). Si el vault contradice a la memoria de Claude, gana el vault. Si contradice al código, gana el código y se corrige el vault. Los requisitos del maestro (E-NN) ganan sobre cualquier preferencia.
+
+## Al empezar (siempre, en este orden)
+1. Saber quién es la persona: su clave está en `.autor`; si falta, preguntarle, comprobarla en `AUTORES.md` y crear el archivo.
+2. `git pull` del vault.
+3. `python3 herramientas/ver.py inicio` (estado, bitácoras recientes, tareas urgentes).
+4. `python3 herramientas/verificar.py` y arreglar lo que marque. Un `ERROR` de conflicto o de ID repetido significa que alguien más sincronizó: resolverlo antes de trabajar.
+5. Si existe `.codigo` (ruta local del repo de código): `python3 herramientas/mapa_codigo.py --huella`. Si no coincide con la de `codigo/mapa-codigo.md`, alguien cambió el código: regenerar (`mapa_codigo.py`), revisar qué cambió, actualizar `codigo/sistemas.md` y anotarlo en la bitácora.
+
+## Dónde buscar (no leer todo)
+| Necesito | Cómo |
+|---|---|
+| qué exige el maestro (E-01…E-40) | `requisitos/proyecto-final.md` |
+| qué existe, qué falta, qué está probado | `ESTADO.md` |
+| capas, canales, módulos, flujo de una orden | `diseno/arquitectura.md` |
+| cada control de seguridad y su estado; matriz OWASP | `diseno/seguridad.md` |
+| tablas y usuario de menor privilegio | `diseno/base-datos.md` |
+| entregables, pruebas y evidencias | `diseno/entregables.md` |
+| qué vimos en clase y cómo trabaja el maestro | `curso/curso.md`, `curso/contenido/`, `curso/actividades/` |
+| si algo ya se decidió | `python3 herramientas/ver.py decisiones [ID, tema o texto]` |
+| dudas sin resolver | `python3 herramientas/ver.py preguntas [...]` |
+| trabajo pendiente | `python3 herramientas/ver.py tareas [...]` |
+| elecciones de Claude sin aprobar, fases | `pendientes/TAREAS.md` |
+| qué hace cada módulo/paquete/tabla | `codigo/sistemas.md` |
+| una clase, método, tabla o GRANT | `grep` en `codigo/mapa-codigo.md` (generado) |
+| qué hizo cada quien y cuándo | `bitacora/AAAA-MM-DD-autor.md` |
+
+Buscar en todo: `grep -rn "texto" --include=*.md --exclude-dir=archivo .`
+
+## Dos clases de notas
+- **Registros** (decisiones, preguntas, tareas, bitácora): un archivo por registro, creado siempre con `python3 herramientas/nuevo.py`. Nunca se inventa un ID ni se crea el archivo a mano.
+- **Notas de referencia** (`ESTADO.md`, `requisitos/`, `diseno/`, `codigo/sistemas.md`, `curso/`): una por tema; se editan en su lugar. No crear notas de referencia nuevas sin que la persona lo pida (salvo las de `curso/contenido/` y `curso/actividades/`, una por tema o actividad).
+
+## Al cambiar algo (en el momento)
+- Alguien decide algo → `nuevo.py decision`. Si cambia una anterior, la vieja queda `estado: reemplazada por D-…`.
+- Duda que no se resuelve ahora → `nuevo.py pregunta`. Al resolverse: decisión y se borra la pregunta.
+- Trabajo pendiente → `nuevo.py tarea`. Al terminarla se borra.
+- Se implementa o prueba un control → su fila en `diseno/seguridad.md`; un entregable → `diseno/entregables.md`.
+- Cambia el código → regenerar el mapa y actualizar `codigo/sistemas.md`. Cambia lo que existe → `ESTADO.md`.
+
+## Al cerrar ("cierra sesión" o despedida)
+1. Si se tocó el código: `python3 herramientas/mapa_codigo.py`.
+2. `nuevo.py bitacora` y llenar la nota del día de esta persona (máx. 40 líneas: cambió / probado / sin probar / lecciones / siguiente).
+3. `python3 herramientas/verificar.py` hasta `OK`.
+4. Recordar sincronizar: commit y push del vault (y del código).
+
+## Reglas del contenido
+- Un dato vive en una sola nota; las demás lo citan por ID (E-NN, D-…, Q-…, T-…) o enlace wiki.
+- Solo cuenta como decidido lo que confirmó una persona, con su nombre. Lo de Claude: **Claude eligió (sin aprobar)**.
+- Decir lo que no se sabe: si algo no se probó o no se leyó, la nota lo dice. Toda nota de referencia lleva `verificado: AAAA-MM-DD (contra qué)`.
+- No editar la bitácora de otra persona ni las notas `generado: sí`.
+- `archivo/` no es fuente de verdad. Notas en español; código e identificadores en inglés.
+
+## Reglas de código
+- Java JDK 8 (sin `var`, records ni APIs posteriores), JavaFX, consola, sockets, MySQL (E-39).
+- Secretos nunca en `String` ni en el repo: `char[]`/`byte[]` + `Arrays.fill` (E-15); PSK desde variable de entorno (E-19).
+- Solo PreparedStatement (E-12). Sin rastros de IA en código, commits ni PRs.

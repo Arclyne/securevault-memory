@@ -1,0 +1,26 @@
+---
+tipo: referencia
+verificado: 2026-12-10 (PDF del proyecto; ningún control implementado ni probado)
+---
+# Controles de seguridad
+
+Una fila por control exigido. `estado`: falta / hecho / probado. Se actualiza al construir o probar; la evidencia de pruebas va en [[entregables]].
+
+| Control | Requisito | Dónde | Estado |
+|---|---|---|---|
+| Cifrado híbrido RSA + AES/IV en socket | E-10 | Cliente, Consola | falta |
+| Token `[Header].[Payload].[Signature]` y revocación (`tokens_revocados`) | E-21, E-27 | Core | falta |
+| HMAC-SHA256 + Access Key ID + PSK desde variable de entorno | E-11, E-19, E-20 | Consola, Core | falta |
+| Rate limiting por IP/socket | E-17 | Consola | falta |
+| Tamaño máximo de trama | E-18 | Consola | falta |
+| MFA con teclado virtual | E-06, E-14 | Cliente | falta |
+| Read-Once Objects (`char[]`/`byte[]` + `Arrays.fill`) | E-15 | Cliente (y Core para secretos) | falta |
+| Firma digital SHA256withRSA de órdenes y dictámenes | E-04, E-06, E-24 | Cliente, Core | falta |
+| Segregación: el solicitante no aprueba lo suyo | E-05, E-22 | Core | falta |
+| Primitivas de dominio inmutables | E-23 | Core | falta |
+| Cifrado de campos sensibles en reposo | E-25 | Core | falta |
+| Bitácora encadenada con SHA-256 y auditor | E-07, E-26, E-36 | Core, Cliente auditor | falta |
+| PreparedStatement + usuario de menor privilegio | E-12, E-28, E-29 | Core, script SQL | falta |
+
+## Matriz de vulnerabilidades (E-33)
+Por escribir: 6 debilidades con Bug → Vulnerabilidad → Amenaza → Riesgo → OWASP. El maestro sugiere: transmisión en claro por socket, concatenación SQL, falsificación de token, inundación de conexiones, modificación directa de la tabla de logs, credenciales expuestas en memoria. Revisar en [[curso]] cómo las trabajó el maestro en clase antes de redactarla.

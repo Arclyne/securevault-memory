@@ -1,0 +1,21 @@
+---
+tipo: referencia
+verificado: 2026-12-10 (PDF del proyecto; nada entregado)
+---
+# Entregables y evidencias
+
+Fecha: **11 de diciembre de 2026** (E-40). Una fila por entregable; se marca cuando esté listo y dónde vive.
+
+| Entregable | Requisito | Dónde vive | Estado |
+|---|---|---|---|
+| Script de BD con datos | E-27…E-29, E-40 | repo de código (Q-02a) | falta |
+| Código Cliente / Consola / Core | E-13…E-26 | repo de código | falta |
+| Diagrama de casos de uso | E-30 | por definir | falta |
+| Descripción de casos de uso | E-31 | por definir | falta |
+| Diagramas de secuencia | E-32 | por definir | falta |
+| Matriz de vulnerabilidades | E-33 | [[seguridad]] → documento | falta |
+| Prueba anti-sniffing con capturas | E-35 | por definir | falta |
+| Prueba de tampering de bitácora | E-36 | por definir | falta |
+| Prueba de no repudio / token | E-37 | por definir | falta |
+
+Formato y plantilla de los documentos: revisar en [[curso]] lo que el maestro pidió en actividades anteriores.

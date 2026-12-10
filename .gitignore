@@ -1,0 +1,7 @@
+.autor
+.codigo
+.obsidian/workspace.json
+.obsidian/graph.json
+.obsidian/plugins/github-sync/data.json
+__pycache__/
+.DS_Store
