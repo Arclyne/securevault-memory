@@ -15,7 +15,7 @@ Detalle: [[ps-contenido]] (temas) y [[ps-actividades]] (29 actividades con rúbr
 - Exige programas funcionales y probados, documentos con buena ortografía, formato uniforme y referencias.
 - Su proyecto final (tienda en C#/Node.js) ya se entregó y calificó.
 
-## Lo que podría servir de extra para SecureVault (sin aplicar, pendiente de Angel)
+## Extras que sí se van a usar en SecureVault (decisión de Angel, ver registro de decisiones)
 1. **Modelo de amenazas con DFD + STRIDE por elemento** (OWASP Threat Dragon), como en su práctica. Reforzaría la matriz (E-33).
 2. **Contraseñas con hash lento y sal.** Su material recomienda Argon2id. En JDK 8 sin librerías, lo equivalente es `PBKDF2WithHmacSHA256`. Nunca MD5 ni SHA-256 simple.
 3. **Mensajes de error genéricos** al cliente y el detalle solo en la bitácora (CWE-209, "fallar de forma segura"). Evita la enumeración de usuarios en el login.
