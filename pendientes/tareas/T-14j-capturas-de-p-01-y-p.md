@@ -23,4 +23,6 @@ responsable: angel
 - Ya hecho (11/dic, 17:19): P-01 por la red. `LiveProxyPingTest` desde `10.159.83.192` recibió `PONG` del proxy en `10.159.83.154:9500`; la captura (`E-35-anti-sniffing.pcapng`, 10 paquetes) no tiene texto legible. Sus tres imágenes del lado del cliente ya están en `capturas/` del documento, sin commit.
 - La fila cambiada no se repara: desde ahí cada verificación reporta `ENTRY_ALTERED`. Para volver a tener la cadena íntegra hay que recargar la base ([[T-12j-preparar-base-llaves-y-relojes-para]]).
 - 11/dic, 17:32: la lleva Angel (Angel Aguilar). Su Mac es la computadora del servidor: proxy y Core corren ahí y el cliente en Windows ya se conectó por la red.
+- Hecho (11/dic, 17:45, Mac de Angel): `E-35-proxy-core.pcapng` (tcpdump en `lo0`, 32 paquetes TLS 1.3 entre `127.0.0.1:55028` y `127.0.0.1:9443`, sin texto legible; tráfico de `LiveProxyPingTest` contra `10.159.83.154:9500`) y `e35-proxy-core.png`, en `~/Desktop/T-14j/` de la Mac. El Core escucha en `127.0.0.1:9443` y el proxy en `10.159.83.154:9500`.
+- Falta (Angel, a mano, en orden): `consolas.png`, `e36-mysql.png`, avisar a José para «Verificar integridad», `e36-alerta.png`; después mandarle a José la carpeta.
 - bloqueada por: nada.
