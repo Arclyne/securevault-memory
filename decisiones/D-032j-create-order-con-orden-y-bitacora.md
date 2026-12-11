@@ -3,7 +3,7 @@ tipo: decision
 id: D-032j
 fecha: 2026-12-11
 autor: jose
-estado: vigente
+estado: reemplazada por D-038j (createdAt lo pone el Core)
 tema: seguridad
 ---
 # D-032j · CREATE_ORDER con orden y bitácora en una transacción
@@ -13,4 +13,4 @@ tema: seguridad
 - Fable aplicado: `OrderInsertion` se prueba sin MySQL; las pruebas con MySQL hacen `rollback` y corren el código actual cada vez; si el ancla no se puede escribir después del commit, se registra el error y la acción responde éxito; un `rollback` que falla se registra sin tapar el error original; `FieldCipher` comprueba el tamaño que escribe `doFinal`; un documento de 2 MiB se cifra sin copia extra.
 - Claude eligió (sin aprobar): ventana de ±5 min para `createdAt`; `amount` como texto JSON; respuesta `{message: ORDER_CREATED, folio}`; revalidación con una sola consulta, sin bloquear filas; el candado de `AuditChain` cubre toda la transacción; `appendAfter` en lugar de pasar la conexión a `append`; el parser no repite el límite de 3 documentos; la regla del ancla también en `append`.
 - Límites conocidos: un 300 por regla de campo queda como `PETICION_RECHAZADA` sin usuario ni folio (observación 5); si el ancla falla dos veces seguidas, la cadena rechaza toda escritura hasta revisarla (falla cerrada); el candado frena un LOGOUT concurrente solo con un proceso del Core; la comprobación de `doFinal` no se puede provocar con SunJCE y su mutante sobrevive; sin aplicar: `append` como `appendAfter`, juntar `OrderWrite` con `AuditedTransaction` y quitar `OrderIntake`, `InvalidSessionException` en `writeTo` (observaciones 7a–7c).
-- dónde vive: `order` (`OrderIntake`, `OrderInsertion`, `OrderRepository`, `OrderSealer`, `CreationWindow`), `protocol` (`CreateOrderParser`, `CreateOrderHandler`, `OrderRejectedException`), `audit` (`AuditChain.appendAfter`, `AuditedTransaction`); `README.md` sección "Crear una orden". Sin commit en `feature/core-field-cipher`.
+- dónde vive: `order` (`OrderIntake`, `OrderInsertion`, `OrderRepository`, `OrderSealer`, `CreationWindow`), `protocol` (`CreateOrderParser`, `CreateOrderHandler`, `OrderRejectedException`), `audit` (`AuditChain.appendAfter`, `AuditedTransaction`); `README.md` sección "Crear una orden". Commit 2ab482a en `feature/core-field-cipher`.

@@ -3,7 +3,7 @@ tipo: decision
 id: D-031j
 fecha: 2026-12-11
 autor: jose
-estado: vigente
+estado: reemplazada por D-038j (formato del texto firmado)
 tema: seguridad
 ---
 # D-031j · Firma SHA256withRSA de la orden y llaves públicas

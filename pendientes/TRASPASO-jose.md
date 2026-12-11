@@ -11,6 +11,14 @@ Angel cerró su sesión el 11/dic y pidió dejarle a José (clave `jose`) lo que
 - **PR #10 fusionado en `main`** (11/dic): LOGIN con bloqueo progresivo (5b, D-023a) y línea de 3 MiB con compuerta para líneas grandes (PR #11, D-024a). Qodana solo repite avisos conocidos (`Optional` en campos, que Angel decidió conservar).
 - **Revisión del 11/dic, 7 a. m.:** desde el traspaso no hay commits, ramas ni PRs de José en el código ni en el vault. Hay una rama `feature/security-client-validation` sin commits propios (igual a `main`). Angel Espinosa fusionó el cliente (PR #12): pantallas y validación, con login de demostración y sin conexión (T-05a). Para que el cliente funcione hacen falta, en este orden, el proxy (punto 5), la 5c y la 5d.
 - **Revisión del 11/dic, 9 a. m.:** el proxy lo hizo Angel en `SecureVault-Consola` (D-033a, PRs #13 a #19 en `main`), así que José ya no lo construye. Lo más urgente es **subir `feature/core-field-cipher` y abrir el PR (T-10j)**: el cliente ya firma órdenes con un formato distinto de D-031j porque no puede leer el `README.md` de esa rama (T-05a). El Core escucha en `127.0.0.1` y el proxy en la IP de la LAN, como en [[arquitectura]] (proxy y Core en la misma computadora).
+- **Plan del 11/dic, 9:45 a. m. (José):**
+  1. José: push de `feature/core-field-cipher` y su PR (T-10j); Angel lo revisa y lo fusiona.
+  2. Angel Espinosa: el cliente habla con el proxy usando el paquete `channel`; LOGIN con TOTP y token; `CREATE_ORDER` con el formato de D-038j (T-05a, T-09j).
+  3. José: 6c2 `DECIDE_ORDER` (T-06j) y luego el auditor (T-07j), con el recorte de D-025j si falta tiempo.
+  4. José, con su OK: los hallazgos de T-13j que quepan. `clientIp` (Q-01j) se decide con Angel.
+  5. Todos: despliegue en tres computadoras (D-039j, T-12j). Llaves, `core.cer`, PSK, IPs, firewall y relojes; el proxy se arranca 2 minutos antes.
+  6. Documentación y las pruebas E-35 a E-37 (T-11j), en el chat de documentación.
+  7. Revisión a las 5:00 p. m., Aula 105.
 - **Avance de José (11/dic, 8 a. m.):** Base, 5c, 5d, 6a y 6b1 con commit en `feature/core-field-cipher` y la 6b2 terminada sin commit; sin push (D-025j a D-032j, T-10j). Siguen 6c (T-06j), 7 (T-07j) y el proxy (T-08j).
 - Detalle de cada paquete: [[sistemas]]. Estado de cada control: [[seguridad]]. Pendientes: `python3 herramientas/ver.py tareas` (T-03a, T-04a, T-05a).
 

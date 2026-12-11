@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (PDF del proyecto, diagrama del maestro, D-005a y D-013a)
+verificado: 2026-12-11 9:45 a. m. (PDF del proyecto, diagrama del maestro, D-005a, D-013a y D-039j)
 ---
 # Arquitectura
 
@@ -15,11 +15,16 @@ Fuente: [[proyecto-final]] (E-08…E-12). Esta nota dice **cómo** lo vamos a cu
 
 El cliente solo conoce la dirección del proxy (E-09, E-16).
 
-**Despliegue (D-005a):** sin Docker ni VMs. El cliente va en su propia computadora; proxy, Core y MySQL pueden compartir otra, con Core y MySQL escuchando solo en `127.0.0.1` (sin aprobar).
+**Despliegue (D-005a, D-039j):** sin Docker ni VMs.
+- Cliente, proxy y Core van en computadoras distintas.
+- El Core escucha en la IP de la red local de su computadora (`server.host`).
+- MySQL escucha solo en `127.0.0.1`, junto al Core.
+- El proxy fija el `core.cer` del Core y comparte con él `SV_PROXY_PSK`.
+- Una regla del firewall deja llegar al puerto del Core solo la IP del proxy (E-16, sin aprobar).
 
 ## Módulos (nombres del maestro)
 - `SecureVault-Cliente`: JavaFX, tres perfiles (E-04, E-06, E-07), MFA con teclado virtual (E-14), Read-Once Objects (E-15), llaves locales del usuario (E-13).
-- `SecureVault-Consola`: proxy/firewall de consola: rate limiting (E-17), trama máxima (E-18), firma HMAC (E-19). Se construirá como segundo programa dentro del proyecto del Core, en su propio proceso (D-026j).
+- `SecureVault-Consola`: proxy/firewall de consola: rate limiting (E-17), trama máxima (E-18), firma HMAC (E-19). Proyecto Maven propio, hecho por Angel y en `main` (D-033a).
 - `SecureVault-Core`: servidor de consola: valida HMAC, token, permisos, primitivas de dominio, firma RSA, cifra en reposo, bitácora (E-20…E-26).
 - MySQL: ver [[base-datos]].
 
