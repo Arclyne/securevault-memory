@@ -39,4 +39,5 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
   - Los 98 que usan MySQL pasan dos veces seguidas contra MySQL 9.6 local, con el script recargado y la llave de `operador1`.
   - Mutantes: 38 de 38 en la última ronda; 50 de 51 en la 6b2 (el vivo es la comprobación de `doFinal`, que SunJCE no puede provocar).
   - Punta a punta: un cliente de prueba pasa por el proxy y llega al Core real (D-039j).
+- Angel (11/dic, 11:32 a. m., su Mac, una sola PC): `LiveProxyPingTest` (PR #30) manda un PING cifrado al proxy real y el Core real contesta PONG. Antes de 2 min desde que arranca el proxy responde 400 (`SENT_BEFORE_RESTART`), como se esperaba.
   - Sin probar: el cliente real, tres computadoras y el JDK 8.
