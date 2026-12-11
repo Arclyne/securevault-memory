@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (main con la fase 1 en el PR #1; rama feature/core-tls-socket feature/core-proxy-hmac commit e312208, 106 tests contra MySQL 8.0.46)
+verificado: 2026-12-11 (main con las fases 1, 2 y 2b; rama feature/core-proxy-hmac commit e312208, 106 tests contra MySQL 8.0.46)
 ---
 # Qué hace cada parte del código
 
