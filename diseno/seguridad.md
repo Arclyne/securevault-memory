@@ -13,9 +13,10 @@ Una fila por control exigido. `estado`: falta / hecho / probado. Se actualiza al
 | Token `[Header].[Payload].[Signature]` y revocación (`tokens_revocados`) | E-21, E-27 | Core | falta |
 | HMAC-SHA256 + Access Key ID + PSK desde variable de entorno | E-11, E-19, E-20 | Consola, Core | falta |
 | Rate limiting por IP/socket | E-17 | Consola | falta |
-| Tamaño máximo de trama | E-18 | Consola, Core | Core: `server.max.line.bytes` probado (`LineReaderTest`, `CoreServerTest`); Consola falta |
+| Tamaño máximo de trama | E-18 | Consola, Core | Core: `server.max.line.bytes` probado (`LineReaderTest`, `CoreServerTest`); también rechaza líneas cortadas y UTF-8 inválido; Consola falta |
+| Plazo por solicitud y vida máxima por conexión (anti slow-loris, defensa extra) | E-18 | Consola, Core | Core: `server.request.timeout.seconds` y `server.connection.lifetime.seconds` probados (`CoreServerLimitsTest`); Consola falta |
 | MFA con teclado virtual | E-06, E-14 | Cliente | falta |
-| Read-Once Objects (`char[]`/`byte[]` + `Arrays.fill`) | E-15 | Cliente (y Core para secretos) | falta |
+| Read-Once Objects (`char[]`/`byte[]` + `Arrays.fill`) | E-15 | Cliente (y Core para secretos) | Core: tipo `Secret` con `wipe()` probado (`SecretTest`). Límite conocido: `System.getenv` y JDBC (`Properties`) obligan a pasar por `String`, así que esas copias no se pueden borrar; Cliente falta |
 | Firma digital SHA256withRSA de órdenes y dictámenes | E-04, E-06, E-24 | Cliente, Core | falta |
 | Segregación: el solicitante no aprueba lo suyo | E-05, E-22 | Core, script SQL | CHECK en MySQL probado; Core falta |
 | Primitivas de dominio inmutables | E-23 | Core | falta |

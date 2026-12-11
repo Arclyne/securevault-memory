@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (SRP y complejidad ≤10 agregados, D-012a; convención de ramas y commits agregada; PDF "Estándar de Codificación" v2 de Angel Aguilar y José Prior, leído completo; aplicado al Core en la rama fase-2-core)
+verificado: 2026-12-11 (ajustes del asesor D-015a; SRP y complejidad ≤10 agregados, D-012a; convención de ramas y commits agregada; PDF "Estándar de Codificación" v2 de Angel Aguilar y José Prior, leído completo; aplicado al Core en la rama fase-2-core)
 ---
 # Estándar de codificación
 
@@ -15,14 +15,14 @@ Regla obligatoria del equipo para todo el código (D-009a). Fuente: `diseno/esta
 - Interfaces: adjetivos `-able`/`-ible`, o sustantivo si es un rol (`UserRepository`, no `IUser`).
 - JavaFX: campos `@FXML` privados con sufijo del control (`saveButton`, `nameTextField`, `errorLabel`, `ordersTableView`).
 - Identidad: `equals`/`hashCode` solo con la clave de negocio, nunca con todos los atributos ni solo con el id autoincrementable.
-- **Sin valores mágicos**: números y cadenas de la lógica van en `enum` o constantes.
+- **Sin valores mágicos**: números y cadenas de la lógica van en `enum` o constantes. No cuentan 0, 1 y `""` (D-015a).
 - **SQL en constantes** con prefijo `SQL_` (`SQL_INSERT`, `SQL_SELECT_ALL`); nunca la cadena dentro del método.
 
 ## Estilo (§4)
 - 4 espacios por nivel.
 - Espacio entre palabra reservada y paréntesis y alrededor de operadores binarios; 2 líneas en blanco entre imports y clase; 1 entre métodos.
 - Máximo 3 niveles de anidamiento (`if`, `for`, `try`); combinar condiciones o extraer métodos privados.
-- **SESE**: un solo `return`, al final del método.
+- **SESE**: un solo `return`, al final del método. Un `throw` de guarda al inicio no lo rompe. En lugar de devolver `null` como señal se usa `Optional` o un valor `UNKNOWN` del enum (D-015a).
 - Llaves siempre, aun con una instrucción; `} else {` en la misma línea; `switch` siempre con `default`.
 - DRY: lógica repetida se extrae a un método privado.
 - Mapeo de `ResultSet` a objeto siempre en un método privado (`mapResultSetToUser`).
@@ -32,22 +32,22 @@ Regla obligatoria del equipo para todo el código (D-009a). Fuente: `diseno/esta
 Una clase principal por archivo. Orden: licencia, `package`, imports (primero `import static`, línea en blanco, luego los normales; **sin comodines**), Javadoc de clase, clase, variables `static`, variables de instancia, constructores, métodos.
 
 ## Javadoc y comentarios (§6, §7)
-- Javadoc solo para clases o contratos importantes, nunca en getters, setters ni `@Override`. De clase: resumen, `@author` obligatorio, `@version` opcional. De método: resumen corto con punto y etiquetas en orden `@param`, `@return`, `@throws`.
-- Prohibidos los `//` que explican "qué"; solo se permite el "por qué" en casos complejos.
+- En SecureVault **no hay Javadoc** (D-009a) ni comentarios de ningún tipo (D-006a). Lo que el PDF dice de Javadoc, `@author` y comentarios de "por qué" no aplica aquí.
 
 ## Excepciones (§8)
 - La variable del `catch` se llama siempre `e`.
 - Al relanzar una excepción propia se pasa la original como causa.
 - Prohibido capturar o lanzar `Exception`, `RuntimeException` o `Throwable` genéricos; usar excepciones específicas o propias.
+- Única excepción (D-015a): en la frontera de un hilo (el `run()` que atiende a un cliente) se permite `catch (RuntimeException e)` solo para registrar el error y cerrar esa conexión; nunca para seguir como si nada.
 
 ## Bitácoras de aplicación (§10)
-Prohibido `System.out.println`; se usa el Logger con niveles INFO, WARN y ERROR (`private static final Logger log`).
+Prohibido `System.out.println`; se usa el Logger con niveles INFO, WARN y ERROR (`private static final Logger log`; el nombre `log` en minúsculas es la excepción que el PDF fija para la regla de constantes). No se usa `debug`.
 
 ## Pruebas (§11)
 - Clase con sufijo `Test` (`PractitionerDAOTest`).
 - Métodos `nombreDelMetodo_EstadoBajoPrueba_ComportamientoEsperado` (`login_InvalidPassword_ReturnsFalse`).
 - Patrón AAA: Arrange, Act y Assert separados solo por líneas en blanco.
-- **Un assert por test** (pedido de Angel, 11/dic).
+- **Un assert por test** (pedido de Angel, 11/dic). Sin `assertAll` ni dos condiciones dentro de un `assertTrue`: cada comprobación es su propio test (D-015a).
 
 ## Inyección de dependencias y módulos (§9, §12)
 - El PDF usa un contenedor propio (`mx.uv.fei.config.annotation.etiquette` con `@Component`, `@Inject`, `@Provide`) y submódulos de infraestructura agnósticos con genéricos `<T>`.
@@ -55,7 +55,7 @@ Prohibido `System.out.println`; se usa el Logger con niveles INFO, WARN y ERROR 
 ## Diseño de clases y métodos (no está en el PDF; D-012a)
 - **Responsabilidad única (SRP):** cada clase tiene una sola razón para cambiar. Si una clase mezcla dos trabajos (p. ej., leer y validar la configuración y además guardar los valores), se divide (`AppConfigLoader` carga y valida; `AppConfig` solo guarda).
 - **Complejidad ciclomática máxima de 10 por método** (McCabe). Se mide con `lizard -l java src/main` (`pip install lizard`); un método que pase de 10 se divide en métodos privados con nombre propio.
-- Medido el 11/dic en el Core (subfases 1 y 2): máximo 5 (`Main.main`).
+- Medido el 11/dic en el Core (subfases 1, 2 y 2b): máximo 5 (`Main.main`, `ClientConnectionHandler.run`).
 
 ## Ramas y commits (no está en el PDF; D-010a)
 - Ramas con **Conventional Branch** (conventional-branch.github.io): `main` es la rama estable; el trabajo va en `feature/`, `bugfix/`, `hotfix/`, `release/` o `chore/` seguido de una descripción en inglés, minúsculas y kebab-case (`feature/core-tls-socket`). Cada rama entra a `main` por PR.
