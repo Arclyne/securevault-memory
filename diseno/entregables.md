@@ -10,12 +10,12 @@ Fecha: **11 de diciembre de 2026** (E-40). Una fila por entregable; se marca cua
 |---|---|---|---|
 | Script de BD con datos | E-27…E-29, E-40 | `sql/securevault.sql` (en `main`, PR #1) | hecho |
 | Código Cliente / Consola / Core | E-13…E-26 | repo de código | en curso: Core hasta `CREATE_ORDER` ([[ESTADO]]); proxy y conexión del cliente faltan |
-| Diagrama de casos de uso | E-30 | `PROYECTO\Documentacion\ingenieria\ingenieria.pdf` en la PC de José, sección 3 (D-040j) | borrador: ajustado al código |
-| Descripción de casos de uso | E-31 | mismo PDF, sección 4 (D-040j) | borrador: ajustado al código |
-| Diagramas de secuencia | E-32 | mismo PDF, sección 4: SD-1 en 4.2 y SD-2 a SD-6 debajo de CU-01, CU-04, CU-06, CU-07 y CU-09, con fragmentos para los flujos alternos (D-040j) | borrador: SD-1 a SD-6 siguen el código |
-| Matriz de vulnerabilidades | E-33 | mismo PDF, parte II, sección 5: V-01 a V-06 con OWASP Top 10:2025, CWE y CVSS 3.1 (D-040j) | borrador |
-| Prueba anti-sniffing con capturas | E-35 | mismo PDF, sección 6 (protocolo E-34): P-01 captura con Wireshark un `PING` de `LiveProxyPingTest` (D-040j) | hecha el 11/dic en una PC, con capturas; falta escribir el resultado obtenido |
-| Prueba de tampering de bitácora | E-36 | mismo PDF, sección 6 (protocolo E-34): P-02 altera una fila en MySQL y ve `ENTRY_ALTERED` en el arranque del Core (D-040j) | hecha el 11/dic en una PC, con capturas; falta escribir el resultado obtenido |
-| Prueba de no repudio / token | E-37 | mismo PDF, sección 6 (protocolo E-34): P-03 corre las pruebas de JUnit del token y de la firma (D-040j) | hecha el 11/dic en una PC, con capturas; falta escribir el resultado obtenido |
+| Diagrama de casos de uso | E-30 | `PROYECTO\Documentacion\ingenieria\ingenieria.pdf` en la PC de José, sección 3 (D-040j) | borrador: revisado contra la rúbrica y el código de b264b87 (D-042j); falta el cliente de los PR #33 a #38 |
+| Descripción de casos de uso | E-31 | mismo PDF, sección 4 (D-040j) | borrador: revisado contra la rúbrica y el código de b264b87 (D-042j); falta el cliente de los PR #33 a #38 |
+| Diagramas de secuencia | E-32 | mismo PDF, sección 4: SD-1 en 4.2 y SD-2 a SD-6 debajo de CU-01, CU-04, CU-06, CU-07 y CU-09, con fragmentos para los flujos alternos (D-040j) | borrador: SD-1 a SD-6 siguen el código de b264b87 (D-042j) |
+| Matriz de vulnerabilidades | E-33 | mismo PDF, parte II, sección 5: V-01 a V-06 con OWASP Top 10:2025, CWE y CVSS 3.1 (D-040j) | borrador: revisada contra la rúbrica (D-042j) |
+| Prueba anti-sniffing con capturas | E-35 | mismo PDF, sección 6 (protocolo E-34): P-01 captura con Wireshark un `PING` de `LiveProxyPingTest` (D-040j) | hecha el 11/dic en una PC, con capturas; resultado obtenido y conclusiones en el PDF (D-042j) |
+| Prueba de tampering de bitácora | E-36 | mismo PDF, sección 6 (protocolo E-34): P-02 altera una fila en MySQL y ve `ENTRY_ALTERED` en el arranque del Core (D-040j) | hecha el 11/dic en una PC, con capturas; resultado obtenido y conclusiones en el PDF (D-042j) |
+| Prueba de no repudio / token | E-37 | mismo PDF, sección 6 (protocolo E-34): P-03 corre las pruebas de JUnit del token y de la firma (D-040j) | hecha el 11/dic en una PC, con capturas; resultado obtenido y conclusiones en el PDF (D-042j) |
 
 Formato y plantilla de los documentos: ver "Lo que espera el maestro" en [[curso]]. Las pruebas siguen el formato del laboratorio de la Act 13. Revisión presencial: 11/dic, 5:00 p. m., Aula 105 (equipo 1). Además hay que subir todo a Eminus.
