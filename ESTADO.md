@@ -19,7 +19,7 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
 
 ## No existe todavía
 - Core: autorizar o rechazar órdenes (6c, T-06j) y auditor (7, T-07j).
-- Proxy (`SecureVault-Consola`, D-033a): completo en código. Subfases 1 y 2a en `main` (PR #13 y #14); 2b llave y anti-replay (PR #16), 3a escucha con límites por IP (PR #17), 3b pipeline y contrato de errores (PR #18, D-035a), 4 prueba de punta a punta y guía `LEEME.md` (PR #19), apilados y sin fusionar. 217 tests en Java 21; sin probar en el JDK 8 de las PC ni con el Core real (T-08j).
+- Proxy (`SecureVault-Consola`, D-033a): completo en código. Subfases 1 y 2a en `main` (PR #13 y #14); 2b llave y anti-replay (PR #16), 3a escucha con límites por IP (PR #17), 3b pipeline y contrato de errores (PR #18, D-035a), 4 prueba de punta a punta y guía `LEEME.md` (PR #19), fusionados en `main` (72a4fb9). 217 tests en Java 21; sin probar en el JDK 8 de las PC ni con el Core real (T-08j).
 - Cliente: conexión al proxy, cifrado híbrido, llave RSA en keystore local, firma de órdenes y MFA real (T-05a); tampoco tiene los cambios de protocolo de 5c, 5d y 6 (T-09j).
 - Documentación de ingeniería y de seguridad, y las tres pruebas (T-11j).
 
