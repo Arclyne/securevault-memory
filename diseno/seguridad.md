@@ -8,11 +8,11 @@ Una fila por control exigido. `estado`: falta / hecho / probado. Se actualiza al
 
 | Control | Requisito | Dónde | Estado |
 |---|---|---|---|
-| Cifrado híbrido RSA + AES/IV en socket | E-10 | Cliente, Consola | falta |
+| Cifrado en tránsito con TLS (en lugar del híbrido a mano) | E-10 | Cliente, Consola, Core | Core: `SSLServerSocket` TLS 1.3/1.2 probado; Consola y Cliente faltan |
 | Token `[Header].[Payload].[Signature]` y revocación (`tokens_revocados`) | E-21, E-27 | Core | falta |
 | HMAC-SHA256 + Access Key ID + PSK desde variable de entorno | E-11, E-19, E-20 | Consola, Core | falta |
 | Rate limiting por IP/socket | E-17 | Consola | falta |
-| Tamaño máximo de trama | E-18 | Consola | falta |
+| Tamaño máximo de trama | E-18 | Consola, Core | Core: `server.max.line.bytes` probado (`LineReaderTest`, `CoreServerTest`); Consola falta |
 | MFA con teclado virtual | E-06, E-14 | Cliente | falta |
 | Read-Once Objects (`char[]`/`byte[]` + `Arrays.fill`) | E-15 | Cliente (y Core para secretos) | falta |
 | Firma digital SHA256withRSA de órdenes y dictámenes | E-04, E-06, E-24 | Cliente, Core | falta |
