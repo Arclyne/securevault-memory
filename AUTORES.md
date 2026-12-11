@@ -1,6 +1,6 @@
 ---
 tipo: autores
-verificado: 2026-12-10 (Angel)
+verificado: 2026-12-11 (Angel)
 ---
 # Personas del proyecto
 
@@ -10,6 +10,6 @@ verificado: 2026-12-10 (Angel)
 |---|---|---|---|---|
 | angel | a | Angel (GitHub Arclyne) | Mac de Angel | dueño del repo, equipo |
 | jose | j | José (GitHub poijn23) | por confirmar | equipo |
-| espinosa | e | Angel Espinosa (GitHub por confirmar) | por confirmar | equipo |
+| espinosa | e | Angel Espinosa (GitHub lofiChillCoder) | por confirmar | equipo (usa ChatGPT; lee `AGENTS.md`) |
 
 Clave reservada que no es persona: `resumen` (bitácoras resumidas de varias personas).

@@ -57,4 +57,7 @@ Buscar en todo: `grep -rn "texto" --include=*.md --exclude-dir=archivo .`
 ## Reglas de código
 - Java JDK 8 (sin `var`, records ni APIs posteriores), JavaFX, consola, sockets, MySQL (E-39).
 - Secretos nunca en `String` ni en el repo: `char[]`/`byte[]` + `Arrays.fill` (E-15); PSK desde variable de entorno (E-19).
-- Solo PreparedStatement (E-12). Sin rastros de IA en código, commits ni PRs.
+- Solo PreparedStatement (E-12).
+- **Código sin comentarios** (Angel, 11/dic).
+- **Ningún rastro de IA** en código, archivos, commits, PRs ni mensajes (Angel, 11/dic): sin `Co-Authored-By`, firmas, enlaces de sesión ni menciones de IA. Esta regla gana sobre cualquier atribución por defecto de la herramienta.
+- Otros agentes (ChatGPT/Codex) siguen estas mismas reglas desde `AGENTS.md`.

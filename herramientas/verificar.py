@@ -9,6 +9,7 @@ VAULT_ROOT = registros.VAULT_ROOT
 IGNORED_DIRECTORIES = {"archivo", ".obsidian", ".git", ".trash", ".github"}
 REQUIRED_NOTES = [
     "CLAUDE.md",
+    "AGENTS.md",
     "ESTADO.md",
     "AUTORES.md",
     "decisiones/REGISTRO.md",
@@ -28,7 +29,7 @@ REQUIRED_NOTES = [
 LINE_BUDGETS = {"CLAUDE.md": 80, "ESTADO.md": 60}
 SESSION_NOTE_LINE_BUDGET = 40
 RECORD_LINE_BUDGET = 30
-NOTES_WITHOUT_VERIFICATION_STAMP = {"CLAUDE.md", "herramientas/LEEME.md", "codigo/mapa-codigo.md"}
+NOTES_WITHOUT_VERIFICATION_STAMP = {"CLAUDE.md", "AGENTS.md", "herramientas/LEEME.md", "codigo/mapa-codigo.md"}
 SESSION_DIRECTORY = "bitacora"
 SESSION_AUTHORS_WITHOUT_PERSON = {"resumen"}
 RECORD_AUTHORS_WITHOUT_PERSON = set()
