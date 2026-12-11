@@ -6,10 +6,10 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 6c55dec33184 modulos=2 java=86 tablas=5 grants=7
+huella: 9d241f9ff956 modulos=2 java=101 tablas=5 grants=7
 
 # modulos
-SecureVault-Core 89 archivos
+SecureVault-Core 104 archivos
 sql 2 archivos
 
 # paquetes
@@ -21,6 +21,7 @@ SecureVault-Core:mx.uv.fei.securevault.core.domain
 SecureVault-Core:mx.uv.fei.securevault.core.network
 SecureVault-Core:mx.uv.fei.securevault.core.protocol
 SecureVault-Core:mx.uv.fei.securevault.core.security
+SecureVault-Core:mx.uv.fei.securevault.core.user
 
 # clases
 ## SecureVault-Core
@@ -76,6 +77,13 @@ DatabaseConnectionFactory | mx.uv.fei.securevault.core.data | class DatabaseConn
   usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.security.Secret
 AccessKeyId | mx.uv.fei.securevault.core.domain | class AccessKeyId | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/domain/AccessKeyId.java
   api: static AccessKeyId of(String value); String getValue(); boolean equals(Object other); int hashCode(); String toString()
+Password | mx.uv.fei.securevault.core.domain | class Password | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/domain/Password.java
+  api: static Password of(char[] characters); char[] copyCharacters(); void close(); String toString()
+  usa: mx.uv.fei.securevault.core.security.Secret
+Role | mx.uv.fei.securevault.core.domain | enum Role | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/domain/Role.java
+  api: String getDatabaseValue(); static Optional<Role> fromDatabaseValue(String value)
+Username | mx.uv.fei.securevault.core.domain | class Username | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/domain/Username.java
+  api: static Username of(String value); String getValue(); boolean equals(Object other); int hashCode(); String toString()
 ClientConnectionHandler | mx.uv.fei.securevault.core.network | class ClientConnectionHandler | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/network/ClientConnectionHandler.java
   api: ClientConnectionHandler(Socket socket, RequestHandler requestHandler, int maxLineBytes, int requestTimeoutMillis, int connectionLifetimeMillis); void run()
   usa: mx.uv.fei.securevault.core.protocol.RequestHandler, mx.uv.fei.securevault.core.protocol.RequestOutcome
@@ -139,8 +147,22 @@ TraceIdGenerator | mx.uv.fei.securevault.core.protocol | class TraceIdGenerator 
 MessageAuthenticator | mx.uv.fei.securevault.core.security | class MessageAuthenticator | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/security/MessageAuthenticator.java
   api: MessageAuthenticator(SecretKey key); byte[] sign(String content); byte[] sign(byte[] content); boolean matches(String content, byte[] receivedSignature)
   seguridad/red: Mac, MessageDigest
+PasswordCheck | mx.uv.fei.securevault.core.security | enum PasswordCheck | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/security/PasswordCheck.java
+PasswordHasher | mx.uv.fei.securevault.core.security | class PasswordHasher | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/security/PasswordHasher.java
+  api: PasswordHasher(int maxConcurrentHashes, long permitWaitMillis); PasswordCheck verify(Password password, StoredPassword storedPassword)
+  usa: mx.uv.fei.securevault.core.domain.Password
+  seguridad/red: MessageDigest
 Secret | mx.uv.fei.securevault.core.security | class Secret | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/security/Secret.java
   api: Secret(char[] value); static void wipe(char[] characters); static void wipe(byte[] bytes); char[] copyValue(); void wipe()
+StoredPassword | mx.uv.fei.securevault.core.security | class StoredPassword | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/security/StoredPassword.java
+  api: StoredPassword(byte[] hash, byte[] salt, int iterations); byte[] copyHash(); byte[] copySalt(); int getIterations()
+UserCredentials | mx.uv.fei.securevault.core.user | class UserCredentials | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/user/UserCredentials.java
+  api: UserCredentials(long id, Username username, Role role, StoredPassword storedPassword, int failedAttempts, Optional<Instant> lockedUntil, boolean active); long getId(); Username getUsername(); Role getRole(); StoredPassword getStoredPassword(); int getFailedAttempts(); Optional<Instant> getLockedUntil(); boolean isActive()
+  usa: mx.uv.fei.securevault.core.domain.Role, mx.uv.fei.securevault.core.domain.Username, mx.uv.fei.securevault.core.security.StoredPassword
+UserRepository | mx.uv.fei.securevault.core.user | class UserRepository | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/user/UserRepository.java
+  api: UserRepository(DatabaseConnectionFactory connectionFactory); Optional<UserCredentials> findCredentials(Username username)
+  usa: mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.domain.Role, mx.uv.fei.securevault.core.domain.Username, mx.uv.fei.securevault.core.security.StoredPassword
+  seguridad/red: PreparedStatement
 AuditAnchorTest | mx.uv.fei.securevault.core.audit | class AuditAnchorTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditAnchorTest.java
   api: void readLatestHash_MissingFile_ReturnsEmpty(); void saveLatestHash_TwoSaves_KeepsLastHash()
 AuditChainDatabaseTest | mx.uv.fei.securevault.core.audit | class AuditChainDatabaseTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditChainDatabaseTest.java
@@ -179,6 +201,13 @@ DatabaseConnectionFactoryTest | mx.uv.fei.securevault.core.data | class Database
   seguridad/red: PreparedStatement, System.getenv
 AccessKeyIdTest | mx.uv.fei.securevault.core.domain | class AccessKeyIdTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/AccessKeyIdTest.java
   api: void of_ValidValue_KeepsValue(); void of_ShortValue_ThrowsIllegalArgumentException(); void of_ValueWithSpace_ThrowsIllegalArgumentException(); void of_ValueWithNewline_ThrowsIllegalArgumentException(); void of_NullValue_ThrowsIllegalArgumentException(); void equals_SameValue_ReturnsTrue()
+PasswordTest | mx.uv.fei.securevault.core.domain | class PasswordTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/PasswordTest.java
+  api: void of_EmptyCharacters_ThrowsIllegalArgumentException(); void of_OverMaximumLength_ThrowsIllegalArgumentException(); void of_MaximumLength_KeepsCharacters(); void of_Null_ThrowsIllegalArgumentException(); void of_CallerWipesOriginal_KeepsOwnCopy(); void copyCharacters_AfterClose_ThrowsIllegalStateException(); void toString_AnyPassword_HidesCharacters()
+  usa: mx.uv.fei.securevault.core.security.Secret
+RoleTest | mx.uv.fei.securevault.core.domain | class RoleTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/RoleTest.java
+  api: void fromDatabaseValue_Operador_ReturnsOperator(); void fromDatabaseValue_Auditor_ReturnsAuditor(); void fromDatabaseValue_SpanishName_ReturnsRole(); void fromDatabaseValue_UnknownName_ReturnsEmpty()
+UsernameTest | mx.uv.fei.securevault.core.domain | class UsernameTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/UsernameTest.java
+  api: void of_ValidUsername_KeepsValue(); void of_ThreeCharacters_KeepsValue(); void of_ThirtyCharacters_KeepsValue(); void of_DotAndUnderscore_KeepsValue(); void equals_SameValue_ReturnsTrue(); void equals_OtherValue_ReturnsFalse(); void hashCode_SameValue_ReturnsSameHash(); void of_Uppercase_ThrowsIllegalArgumentException(); void of_TooShort_ThrowsIllegalArgumentException(); void of_TooLong_ThrowsIllegalArgumentException(); void of_Space_ThrowsIllegalArgumentException(); void of_SqlFragment_ThrowsIllegalArgumentException(); void of_Null_ThrowsIllegalArgumentException()
 CoreServerLimitsTest | mx.uv.fei.securevault.core.network | class CoreServerLimitsTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/network/CoreServerLimitsTest.java
   api: static void generateKeystore(); void stopServer(); void serve_IdleClient_ClosesConnection(); void serve_SlowClient_ClosesConnectionAtRequestDeadline(); void serve_ConnectionLifetimeReached_ClosesConnection(); void serve_WorkersAndQueueFull_RejectsExtraConnection(); void stop_ClientConnected_RefusesNewConnections()
   usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.TestAppConfigBuilder, mx.uv.fei.securevault.core.protocol.RecordingAuditTrail
@@ -232,8 +261,19 @@ TraceIdGeneratorTest | mx.uv.fei.securevault.core.protocol | class TraceIdGenera
 MessageAuthenticatorTest | mx.uv.fei.securevault.core.security | class MessageAuthenticatorTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/security/MessageAuthenticatorTest.java
   api: void matches_OwnSignature_ReturnsTrue(); void matches_SignatureOfOtherContent_ReturnsFalse()
   usa: mx.uv.fei.securevault.core.protocol.TestProxySigner
+PasswordHasherTest | mx.uv.fei.securevault.core.security | class PasswordHasherTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/security/PasswordHasherTest.java
+  api: void clearInterruption(); void verify_DemoPassword_ReturnsMatch(); void verify_WrongPassword_ReturnsMismatch(); void verify_NoPermitAvailable_ReturnsBusy(); void verify_SinglePermitUsedTwice_ReleasesPermitBetweenCalls(); void verify_PermitReleasedWhileWaiting_ComputesHash(); void verify_InterruptedWhileWaiting_ReturnsBusy(); void verify_InterruptedWhileWaiting_KeepsInterruptFlag(); void verify_AnyPassword_LeavesPasswordUsable(); void constructor_NoConcurrentHashes_ThrowsIllegalArgumentException()
+  usa: mx.uv.fei.securevault.core.domain.Password
 SecretTest | mx.uv.fei.securevault.core.security | class SecretTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/security/SecretTest.java
   api: void wipe_StoredValue_ZeroesValue(); void copyValue_CopyModified_KeepsStoredValue(); void constructor_SourceWiped_KeepsOwnCopy(); void wipe_CharacterArray_ZeroesArray()
+StoredPasswordTest | mx.uv.fei.securevault.core.security | class StoredPasswordTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/security/StoredPasswordTest.java
+  api: void constructor_CallerWipesHash_KeepsOwnCopy(); void copySalt_CallerWipesCopy_KeepsOwnSalt(); void constructor_ZeroIterations_ThrowsIllegalArgumentException(); void constructor_IterationsBelowMinimum_ThrowsIllegalArgumentException(); void constructor_IterationsAboveMaximum_ThrowsIllegalArgumentException(); void constructor_EmptySalt_ThrowsIllegalArgumentException(); void constructor_ShortHash_ThrowsIllegalArgumentException(); void constructor_NullHash_ThrowsIllegalArgumentException()
+TestPasswords | mx.uv.fei.securevault.core.security | class TestPasswords | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/security/TestPasswords.java
+  api: static StoredPassword operatorStoredPassword(); static byte[] bytesOf(String hex)
+UserRepositoryDatabaseTest | mx.uv.fei.securevault.core.user | class UserRepositoryDatabaseTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/user/UserRepositoryDatabaseTest.java
+  api: void connect(); void restore(); void findCredentials_SeededOperator_ReadsOperatorRole(); void findCredentials_UnknownUser_ReturnsEmpty(); void findCredentials_SeededOperator_ReadsHashOfDemoPassword(); void findCredentials_LockReadInOtherDefaultZone_ReadsSameInstant()
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.domain.Password, mx.uv.fei.securevault.core.domain.Role, mx.uv.fei.securevault.core.domain.Username, mx.uv.fei.securevault.core.protocol.TestProxySigner, mx.uv.fei.securevault.core.security.PasswordCheck, mx.uv.fei.securevault.core.security.PasswordHasher, mx.uv.fei.securevault.core.security.StoredPassword, mx.uv.fei.securevault.core.security.TestPasswords
+  seguridad/red: PreparedStatement, System.getenv
 
 # tablas
 roles: id, nombre | sql/securevault.sql
