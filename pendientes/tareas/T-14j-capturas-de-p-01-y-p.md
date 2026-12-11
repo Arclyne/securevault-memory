@@ -5,6 +5,7 @@ fecha: 2026-12-11
 autor: jose
 estado: pendiente
 grupo: probar
+responsable: angel
 ---
 # T-14j · Capturas de P-01 y P-02 en la computadora del servidor
 - José pidió (11/dic, 17:15): repetir las pruebas con el servidor en la red para que las capturas no muestren `127.0.0.1`, y dejar esta tarea para quien esté en la computadora del servidor (proxy en `10.159.83.154`).
@@ -21,4 +22,5 @@ grupo: probar
   - José tiene los mismos pasos en `PROYECTO\Pruebas\P-02-servidor.cmd` y `P-02-en-el-servidor.txt`, fuera de los repos.
 - Ya hecho (11/dic, 17:19): P-01 por la red. `LiveProxyPingTest` desde `10.159.83.192` recibió `PONG` del proxy en `10.159.83.154:9500`; la captura (`E-35-anti-sniffing.pcapng`, 10 paquetes) no tiene texto legible. Sus tres imágenes del lado del cliente ya están en `capturas/` del documento, sin commit.
 - La fila cambiada no se repara: desde ahí cada verificación reporta `ENTRY_ALTERED`. Para volver a tener la cadena íntegra hay que recargar la base ([[T-12j-preparar-base-llaves-y-relojes-para]]).
-- bloqueada por: alguien en la computadora del servidor.
+- 11/dic, 17:32: la lleva Angel (Angel Aguilar). Su Mac es la computadora del servidor: proxy y Core corren ahí y el cliente en Windows ya se conectó por la red.
+- bloqueada por: nada.
