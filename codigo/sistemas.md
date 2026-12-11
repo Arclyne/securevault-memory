@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (main con las fases 1, 2 y 2b; rama feature/core-proxy-hmac commit e312208, 106 tests contra MySQL 8.0.46)
+verificado: 2026-12-11 (main con las fases 1, 2, 2b y 3a, PR #3; 106 tests contra MySQL 8.0.46)
 ---
 # Qué hace cada parte del código
 
@@ -11,7 +11,7 @@ Repo: `Arclyne/securevault` (D-003a). Copia local de Angel: `~/securevault`.
 ## Módulos
 - `SecureVault-Cliente`: cliente JavaFX de los tres roles. Vacío.
 - `SecureVault-Consola`: proxy/firewall de consola. Vacío.
-- `SecureVault-Core`: servidor central. Proyecto Maven de IntelliJ creado por Angel (GroupId `mx.uv.fei`, Java 8) con Gson 2.9.1, Connector/J 8.0.33, SLF4J 2.0.16 y JUnit 5.10.5. Por subfases: 1 en `feature/core-skeleton`, 2 y 2b (correcciones del asesor) fusionadas en `main` (PR #2); 3a (HMAC del proxy y errores con folio) en `feature/core-proxy-hmac`, PR #3 sin fusionar.
+- `SecureVault-Core`: servidor central. Proyecto Maven de IntelliJ creado por Angel (GroupId `mx.uv.fei`, Java 8) con Gson 2.9.1, Connector/J 8.0.33, SLF4J 2.0.16 y JUnit 5.10.5. Por subfases: 1 en `feature/core-skeleton`, 2 y 2b (correcciones del asesor) fusionadas en `main` (PR #2); 3a (HMAC del proxy y errores con folio) fusionada en `main` (PR #3).
   - `mx.uv.fei.securevault.core`: `Main` carga `config.properties`, comprueba MySQL, abre el servidor TLS y lo detiene al cerrar la JVM.
   - `mx.uv.fei.securevault.core.config`: `AppConfigLoader` lee `config.properties` y las variables de entorno y valida (SRP, D-012a); `AppConfig` solo guarda la configuración (host, puerto, keystore, hilos, bytes por línea, plazo por solicitud, vida máxima por conexión, URL, usuario y las dos contraseñas como `Secret`). `ConfigException` encadena la causa.
   - `mx.uv.fei.securevault.core.security`: `Secret` guarda una contraseña en `char[]`, entrega copias y se borra con `wipe()`; es el único lugar con el carácter de borrado.
