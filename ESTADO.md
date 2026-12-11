@@ -13,7 +13,7 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
 
 - Script SQL `sql/securevault.sql` con 5 tablas, usuario de menor privilegio y 5 usuarios de prueba, en `main` (PR #1) ([[base-datos]]).
 - Core (`SecureVault-Core`): TLS, HMAC del proxy, anti-replay, errores con folio, bitácora encadenada y verificación de contraseñas en `main`; LOGIN con bloqueo (D-023a) y límite de 3 MiB para el documento (D-024a) fusionados en `main` (PR #10) ([[sistemas]]). Traspaso del backend a José: `pendientes/TRASPASO-jose.md`.
-- Core, subfases de José (plan D-025j), con commit en `feature/core-field-cipher` (T-10j):
+- Core, subfases de José (plan D-025j), en `feature/core-field-cipher`, con el PR #21 abierto; falta que Angel lo revise y lo fusione:
   - cifrado de campos en reposo (D-027j);
   - LOGIN con TOTP (D-028j);
   - token, LOGOUT y permisos por rol (D-029j);

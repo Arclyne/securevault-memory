@@ -16,4 +16,4 @@ responsable: espinosa
     - Faltan las exclusiones de `CanonicalText`; sin ellas, el Core responde 300.
   - **Bug sin corregir:** `Username.value` y `getValue()` son `static`, así que todas las instancias comparten el último valor. La rama `fix/client-username-amount` existe pero no tiene commits. Además, el mensaje dice "Usaurio".
   - Sigue: `setScale(2)` sin `RoundingMode` en `Amount` (Qodana) y un solo documento (el Core acepta de 1 a 3, D-030j).
-- bloqueada por: la rama del Core de José en GitHub (T-10j); sin ella no hay TOTP, token ni `CREATE_ORDER` contra los cuales probar. El proxy ya está en `main` (PRs #13 a #19).
+- bloqueada por: nada: la rama del Core está en el PR #21, con TOTP, token y `CREATE_ORDER` para probar (falta fusionarla en `main`). El proxy ya está en `main` (PRs #13 a #19).
