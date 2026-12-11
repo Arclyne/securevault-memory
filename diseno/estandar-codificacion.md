@@ -54,7 +54,7 @@ Prohibido `System.out.println`; se usa el Logger con niveles INFO, WARN y ERROR 
 
 ## Adaptación a SecureVault
 - **Java 8 manda (E-39)**: no hay `record` (§3.8: los inmutables van como `final class` con campos `final`), ni variable sin nombre `_` (§3.6), ni `Stream.toList()` (se usa `collect(Collectors.toList())`).
-- **Sin comentarios** (D-006a): como el Javadoc es opcional ("si aplica"), por ahora no se escribe ninguno. Pendiente de confirmar con Angel.
+- **Sin Javadoc ni comentarios** (D-006a): Angel eligió el 11/dic "Seguir sin Javadoc"; el estándar lo permite porque el Javadoc es opcional.
 - **Logger**: SLF4J 2.0.16 con `slf4j-simple` (los niveles INFO, WARN y ERROR del PDF). Claude eligió (sin aprobar).
 - **Inyección de dependencias**: el contenedor `etiquette` no existe en este proyecto; se inyecta por constructor a mano. Claude eligió (sin aprobar).
 - Mensajes al usuario en español (D-008a).
