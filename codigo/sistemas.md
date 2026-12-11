@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-10 (repo Arclyne/securevault con carpetas vacías; mapa generado sin clases)
+verificado: 2026-12-11 (rama fase-1-base-de-datos: sql/securevault.sql cargado y probado en MySQL 8.0.46)
 ---
 # Qué hace cada parte del código
 
@@ -12,6 +12,13 @@ Repo: `Arclyne/securevault` (D-003a). Copia local de Angel: `~/securevault`.
 - `SecureVault-Cliente`: cliente JavaFX de los tres roles. Vacío.
 - `SecureVault-Consola`: proxy/firewall de consola. Vacío.
 - `SecureVault-Core`: servidor central con JDBC. Vacío.
-- `sql`: script MySQL con datos. Vacío.
+- `sql`: `securevault.sql` crea la base, las tablas, el usuario `securevault_app` y los usuarios de prueba; `LEEME.md` explica cómo cargarlo. Rama `fase-1-base-de-datos`, sin fusionar.
 
-Sin clases ni tablas todavía (T-02a).
+## Tablas (porqué en [[base-datos]])
+- `roles`: catálogo fijo de los tres perfiles.
+- `usuarios`: credenciales PBKDF2, llave pública RSA, secreto TOTP cifrado, intentos y bloqueo.
+- `ordenes`: datos cifrados en reposo y firmas del solicitante y del autorizador.
+- `tokens_revocados`: `jti` de tokens cerrados con logout.
+- `bitacora_seguridad`: eventos encadenados con SHA-256.
+
+Sin clases Java todavía.
