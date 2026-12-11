@@ -12,10 +12,10 @@ Repo: `Arclyne/securevault` (D-003a). Copia local de Angel: `~/securevault`.
 - `SecureVault-Cliente`: cliente JavaFX de los tres roles. Vacío.
 - `SecureVault-Consola`: proxy/firewall de consola. Vacío.
 - `SecureVault-Core`: servidor central con JDBC. Proyecto Maven de IntelliJ creado por Angel (GroupId `mx.uv.fei`, Java 8) con Gson 2.9.1 y Connector/J 8.0.33. Se construye por subfases (rama `fase-2-core`):
-  - `mx.uv.fei.securevault.core`: `Main` carga `config.properties` y abre y cierra una conexión a MySQL. Sin sockets todavía.
-  - `mx.uv.fei.securevault.core.config`: `AppConfig` lee `server.port`, `db.url` y `db.user` del archivo y la contraseña de `SV_DB_PASSWORD` como `char[]`; `clearSecrets` la pone en cero.
+  - `mx.uv.fei.securevault.core`: `Main` carga `config.properties`, abre y cierra una conexión a MySQL y lo reporta con SLF4J. Sin sockets todavía.
+  - `mx.uv.fei.securevault.core.config`: `AppConfig` lee `server.port`, `db.url` y `db.user` y la contraseña de `SV_DB_PASSWORD`; `DatabaseSettings` guarda URL, usuario y contraseña (`char[]`, se copia y se limpia); `ConfigException` encadena la causa.
   - `mx.uv.fei.securevault.core.data`: `DatabaseConnection` abre conexiones JDBC con el usuario de menor privilegio.
-  - Tests JUnit 5: `AppConfigTest` (9, unitarios) y `DatabaseConnectionTest` (3 roles y sesión TLS; se salta sin `SV_DB_PASSWORD`).
+  - Tests JUnit 5 con el estándar ([[estandar-codificacion]]): `AppConfigTest` (12), `DatabaseSettingsTest` (3) y `DatabaseConnectionTest` (2, con MySQL; se salta sin `SV_DB_PASSWORD`).
 - `sql`: `securevault.sql` crea la base, las tablas, el usuario `securevault_app` y los usuarios de prueba; `LEEME.md` explica cómo cargarlo. Fusionado en `main` (PR #1).
 
 ## Tablas (porqué en [[base-datos]])

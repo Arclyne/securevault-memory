@@ -13,6 +13,7 @@ Las reglas y convenciones completas están en `CLAUDE.md`: léelo entero antes d
 - Antes de cada push: `python3 herramientas/verificar.py` hasta `OK`.
 
 ## Reglas de código
+- Estándar de codificación obligatorio: `diseno/estandar-codificacion.md` (SESE, sin valores mágicos, SQL en constantes `SQL_`, máx. 3 parámetros, Logger y no `System.out`, imports sin comodines, `catch (… e)`, sin `Exception` genérica). Tests: sufijo `Test`, `metodo_Estado_Resultado`, patrón AAA y un assert por test.
 - Java JDK 8 (sin `var`, records ni APIs posteriores), JavaFX, consola, sockets TCP/IP, MySQL.
 - Código en inglés: paquetes, clases, métodos, variables, constantes, claves de configuración y tests. En español solo tablas y columnas de MySQL y los mensajes que ve el usuario.
 - Verificar con tests de JUnit 5.10.x, no desde el `Main`.
