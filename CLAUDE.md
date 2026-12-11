@@ -18,7 +18,7 @@ Este vault es la fuente de verdad del proyecto final **SecureVault** (Aspectos d
 | cada control de seguridad y su estado; matriz OWASP | `diseno/seguridad.md` |
 | tablas y usuario de menor privilegio | `diseno/base-datos.md` |
 | cómo se escribe el código (estándar obligatorio) | `diseno/estandar-codificacion.md` |
-| nombres con lenguaje del dominio y glosario inglés↔español (**propuesta, sin aprobar**) | `diseno/convencion-nombres-dominio.md` |
+| nombres con lenguaje del dominio y glosario inglés↔español (D-014a) | `diseno/convencion-nombres-dominio.md` |
 | entregables, pruebas y evidencias | `diseno/entregables.md` |
 | qué vimos en clase y cómo trabaja el maestro | `curso/curso.md`, `curso/contenido/`, `curso/actividades/`, `curso/material/` |
 | buenas prácticas extra (otro curso, **no es requisito**; avisar a Angel antes de usarlas) | `curso-programacion-segura/ps-curso.md` |
