@@ -15,4 +15,4 @@ grupo: hallazgos
   - El proxy agrega `clientIp` al texto del HMAC, como quinta línea.
   - El Core lo lee, valida que sea una IP y lo guarda como `ip_origen`.
   - Cambia el contrato en los dos módulos y la prueba que comparte el formato del sobre.
-- Qué bloquea: nada para la demostración. Afecta lo que verá el auditor en la bitácora (T-07j).
+- Qué bloquea: nada para la demostración. Afecta lo que verá el auditor en la bitácora (`LIST_AUDIT_LOG`, D-041a).

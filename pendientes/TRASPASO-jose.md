@@ -14,12 +14,12 @@ Angel cerró su sesión el 11/dic y pidió dejarle a José (clave `jose`) lo que
 - **Plan del 11/dic, 9:45 a. m. (José):**
   1. Hecho: `feature/core-field-cipher` subida y PR #21 abierto (9:55 a. m.). Falta que Angel lo revise y lo fusione.
   2. Angel Espinosa: el cliente habla con el proxy usando el paquete `channel`; LOGIN con TOTP y token; `CREATE_ORDER` con el formato de D-038j (T-05a, T-09j).
-  3. José: 6c2 `DECIDE_ORDER` (T-06j) y luego el auditor (T-07j), con el recorte de D-025j si falta tiempo.
+  3. José: 6c2 `DECIDE_ORDER` y luego el auditor (hechos en D-040a y D-041a), con el recorte de D-025j si falta tiempo.
   4. José, con su OK: los hallazgos de T-13j que quepan. `clientIp` (Q-01j) se decide con Angel.
   5. Todos: despliegue en tres computadoras (D-039j, T-12j). Llaves, `core.cer`, PSK, IPs, firewall y relojes; el proxy se arranca 2 minutos antes.
   6. Documentación y las pruebas E-35 a E-37 (T-11j), en el chat de documentación.
   7. Revisión a las 5:00 p. m., Aula 105.
-- **Avance de José (11/dic, 8 a. m.):** Base, 5c, 5d, 6a, 6b1, 6b2 y 6c1 en `feature/core-field-cipher`, en el PR #21 (D-025j a D-039j). Siguen la 6c2 (T-06j) y la 7 (T-07j).
+- **Avance de José (11/dic, 8 a. m.):** Base, 5c, 5d, 6a, 6b1, 6b2 y 6c1 en `feature/core-field-cipher`, en el PR #21 (D-025j a D-039j). Las hizo Claude para Angel: la 6c2 y la 7 están en los PR #23 a #28 (D-040a, D-041a). .
 - Detalle de cada paquete: [[sistemas]]. Estado de cada control: [[seguridad]]. Pendientes: `python3 herramientas/ver.py tareas` (T-03a, T-04a, T-05a).
 
 ## Lo que falta del backend (en este orden, plan de D-022a)
