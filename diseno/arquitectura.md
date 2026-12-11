@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (PDF del proyecto y D-005a; sin código todavía, nada construido)
+verificado: 2026-12-11 (PDF del proyecto, diagrama del maestro, D-005a y D-013a)
 ---
 # Arquitectura
 
@@ -10,7 +10,7 @@ Fuente: [[proyecto-final]] (E-08…E-12). Esta nota dice **cómo** lo vamos a cu
 | De → a | Canal | Protección exigida |
 |---|---|---|
 | Cliente JavaFX → Proxy | Socket TCP | Cifrado híbrido RSA + AES/IV + token (E-10) |
-| Proxy → Servidor Central | Socket TCP | PSK + HmacSHA256 + Access Key ID (E-11, E-19, E-20) |
+| Proxy → Servidor Central | Socket TCP | PSK + HmacSHA256 + Access Key ID (E-11, E-19, E-20), dentro de TLS 1.3/1.2 (D-013a) |
 | Servidor → MySQL | JDBC | PreparedStatement + usuario de menor privilegio (E-12, E-28, E-29) |
 
 El cliente solo conoce la dirección del proxy (E-09, E-16).

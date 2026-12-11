@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-10 (PDF del proyecto; ningún control implementado ni probado)
+verificado: 2026-12-11 (PDF del proyecto, diagrama del maestro y D-013a; Core con TLS probado)
 ---
 # Controles de seguridad
 
@@ -8,7 +8,8 @@ Una fila por control exigido. `estado`: falta / hecho / probado. Se actualiza al
 
 | Control | Requisito | Dónde | Estado |
 |---|---|---|---|
-| Cifrado en tránsito con TLS (en lugar del híbrido a mano) | E-10 | Cliente, Consola, Core | Core: `SSLServerSocket` TLS 1.3/1.2 probado; Consola y Cliente faltan |
+| Cifrado híbrido RSA + AES/IV + token entre cliente y proxy (D-013a) | E-10 | Cliente, Consola | Falta |
+| TLS 1.3/1.2 entre proxy y Core, además del HMAC (D-013a) | E-11 | Consola, Core | Core: `SSLServerSocket` probado; Consola falta |
 | Token `[Header].[Payload].[Signature]` y revocación (`tokens_revocados`) | E-21, E-27 | Core | falta |
 | HMAC-SHA256 + Access Key ID + PSK desde variable de entorno | E-11, E-19, E-20 | Consola, Core | falta |
 | Rate limiting por IP/socket | E-17 | Consola | falta |
