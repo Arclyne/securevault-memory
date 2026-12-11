@@ -11,11 +11,11 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
 ## Existe
 - Este vault con los requisitos del maestro como E-01…E-40 ([[proyecto-final]]) y el diseño sembrado desde el PDF ([[arquitectura]], [[seguridad]], [[base-datos]], [[entregables]]).
 
-- Script SQL `sql/securevault.sql` con 5 tablas, usuario de menor privilegio y 5 usuarios de prueba, en la rama `fase-1-base-de-datos` (sin fusionar) ([[base-datos]]).
+- Script SQL `sql/securevault.sql` con 5 tablas, usuario de menor privilegio y 5 usuarios de prueba, en `main` (PR #1) ([[base-datos]]).
 - Lo recopilado del curso en Eminus: 25 temas con las presentaciones C01–C21 leídas (copia en `curso/material/`), 19 actividades y lo que espera el maestro, con la cita del 11/dic, 5:00 p. m., Aula 105 ([[curso]]). Extra, no requisito: Programación Segura ([[ps-curso]]).
 
 ## No existe todavía
-- Código de los tres módulos (D-003a; T-02a). Se construye por fases con visto bueno de Angel: 1 base de datos (hecha), luego Core, proxy y cliente.
+- Código de los tres módulos (D-003a; T-02a). Se construye por fases con visto bueno de Angel: 1 base de datos (hecha), 2 Core por subfases (subfase 1, conexión a MySQL, en la rama `fase-2-core`), luego proxy y cliente.
 - Documentación de ingeniería y de seguridad, y las tres pruebas.
 
 ## Probado

@@ -6,15 +6,29 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 7bf888c58c41 modulos=1 java=0 tablas=5 grants=7
+huella: 9d714869edff modulos=2 java=3 tablas=5 grants=7
 
 # modulos
+SecureVault-Core 5 archivos
 sql 1 archivos
 
 # paquetes
-(ninguno)
+SecureVault-Core:mx.uv.fei.securevault.core
+SecureVault-Core:mx.uv.fei.securevault.core.config
+SecureVault-Core:mx.uv.fei.securevault.core.datos
 
 # clases
+## SecureVault-Core
+Main | mx.uv.fei.securevault.core | class Main | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/Main.java
+  api: static void main(String[] args)
+  usa: mx.uv.fei.securevault.core.config.Configuracion, mx.uv.fei.securevault.core.datos.ConexionBD
+  seguridad/red: PreparedStatement
+Configuracion | mx.uv.fei.securevault.core.config | class Configuracion | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/config/Configuracion.java
+  api: static Configuracion cargar(String rutaArchivo); int getPuertoServidor(); String getUrlBaseDatos(); String getUsuarioBaseDatos(); char[] copiarPasswordBaseDatos(); void limpiarSecretos()
+  seguridad/red: System.getenv
+ConexionBD | mx.uv.fei.securevault.core.datos | class ConexionBD | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/datos/ConexionBD.java
+  api: ConexionBD(Configuracion configuracion); Connection abrir()
+  usa: mx.uv.fei.securevault.core.config.Configuracion
 
 # tablas
 roles: id, nombre | sql/securevault.sql
@@ -33,4 +47,5 @@ GRANT SELECT, INSERT ON securevault.tokens_revocados TO 'securevault_app'@'127.0
 GRANT SELECT, INSERT ON securevault.bitacora_seguridad TO 'securevault_app'@'127.0.0.1';
 
 # otros
-(ninguno)
+SecureVault-Core/config.properties
+SecureVault-Core/pom.xml
