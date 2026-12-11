@@ -11,7 +11,7 @@ Una fila por control exigido. `estado`: falta / hecho / probado. Se actualiza al
 | Cifrado híbrido RSA + AES/IV + token entre cliente y proxy (D-013a) | E-10 | Cliente, Consola | Falta |
 | TLS 1.3/1.2 entre proxy y Core, además del HMAC (D-013a) | E-11 | Consola, Core | Core: `SSLServerSocket` probado; Consola falta |
 | Token `[Header].[Payload].[Signature]` y revocación (`tokens_revocados`) | E-21, E-27 | Core | falta |
-| HMAC-SHA256 + Access Key ID + PSK desde variable de entorno | E-11, E-19, E-20 | Consola, Core | falta |
+| HMAC-SHA256 + Access Key ID + PSK desde variable de entorno | E-11, E-19, E-20 | Consola, Core | Core: verifica sobre, Key ID y HMAC en tiempo constante, cierra la conexión si falla; probado (`ProxyAuthenticatorTest`, `CoreServerTest`, PR #3). Anti-replay (timestamp y nonce) falta; Consola falta. Límite: `SecretKeySpec` guarda su copia de la PSK y no se puede borrar |
 | Rate limiting por IP/socket | E-17 | Consola | falta |
 | Tamaño máximo de trama | E-18 | Consola, Core | Core: `server.max.line.bytes` probado (`LineReaderTest`, `CoreServerTest`); también rechaza líneas cortadas y UTF-8 inválido; Consola falta |
 | Plazo por solicitud y vida máxima por conexión (anti slow-loris, defensa extra) | E-18 | Consola, Core | Core: `server.request.timeout.seconds` y `server.connection.lifetime.seconds` probados (`CoreServerLimitsTest`); Consola falta |
@@ -22,7 +22,7 @@ Una fila por control exigido. `estado`: falta / hecho / probado. Se actualiza al
 | Primitivas de dominio inmutables | E-23 | Core | falta |
 | Cifrado de campos sensibles en reposo | E-25 | Core | falta |
 | Bitácora encadenada con SHA-256 y auditor | E-07, E-26, E-36 | Core, Cliente auditor | falta |
-| Errores al cliente por categoría con folio; causa solo en el log (D-016a) | OWASP A09 (no es E-NN) | Core | falta |
+| Errores al cliente por categoría con folio; causa solo en el log (D-016a) | OWASP A09 (no es E-NN) | Core | probado (`RequestHandlerTest`, PR #3) |
 | PreparedStatement + usuario de menor privilegio | E-12, E-28, E-29 | Core, script SQL | usuario de menor privilegio probado; PreparedStatement falta (Core) |
 
 ## Matriz de vulnerabilidades (E-33)
