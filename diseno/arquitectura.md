@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-10 (PDF del proyecto; sin código todavía, nada construido)
+verificado: 2026-12-11 (PDF del proyecto y D-005a; sin código todavía, nada construido)
 ---
 # Arquitectura
 
@@ -14,6 +14,8 @@ Fuente: [[proyecto-final]] (E-08…E-12). Esta nota dice **cómo** lo vamos a cu
 | Servidor → MySQL | JDBC | PreparedStatement + usuario de menor privilegio (E-12, E-28, E-29) |
 
 El cliente solo conoce la dirección del proxy (E-09, E-16).
+
+**Despliegue (D-005a):** sin Docker ni VMs. El cliente va en su propia computadora; proxy, Core y MySQL pueden compartir otra, con Core y MySQL escuchando solo en `127.0.0.1` (sin aprobar).
 
 ## Módulos (nombres del maestro)
 - `SecureVault-Cliente`: JavaFX, tres perfiles (E-04, E-06, E-07), MFA con teclado virtual (E-14), Read-Once Objects (E-15), llaves locales del usuario (E-13).
