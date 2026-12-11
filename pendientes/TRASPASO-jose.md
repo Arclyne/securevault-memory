@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (repo de código en feature/core-login con el PR #11 fusionado; PR #10 abierto; 326 tests contra MySQL 8.0.46)
+verificado: 2026-12-11 (main con el PR #10 fusionado, que trae el #11; 326 tests contra MySQL 8.0.46)
 ---
 # Traspaso del backend a José
 
@@ -8,7 +8,7 @@ Angel cerró su sesión el 11/dic y pidió dejarle a José (clave `jose`) lo que
 
 ## Cómo quedó
 - `main` tiene: script SQL (PR #1), Core con TLS, HMAC del proxy, anti-replay, errores con folio, bitácora encadenada (fases 1 a 4b) y verificación de contraseñas (5a, PR #9).
-- **PR #10 (`feature/core-login`) está por fusionar.** Trae la 5b: LOGIN con bloqueo progresivo (D-023a). También ya trae el PR #11: línea de 3 MiB con compuerta para líneas grandes (D-024a). El PR #11 se fusionó dentro de esa rama, no en `main`. CI en verde; Qodana solo repite avisos conocidos (`Optional` en campos, que Angel decidió conservar).
+- **PR #10 fusionado en `main`** (11/dic): LOGIN con bloqueo progresivo (5b, D-023a) y línea de 3 MiB con compuerta para líneas grandes (PR #11, D-024a). Qodana solo repite avisos conocidos (`Optional` en campos, que Angel decidió conservar).
 - Detalle de cada paquete: [[sistemas]]. Estado de cada control: [[seguridad]]. Pendientes: `python3 herramientas/ver.py tareas` (T-03a, T-04a).
 
 ## Lo que falta del backend (en este orden, plan de D-022a)
