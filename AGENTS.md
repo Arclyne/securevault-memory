@@ -6,6 +6,7 @@ Las reglas y convenciones completas están en `CLAUDE.md`: léelo entero antes d
 
 ## Lo mínimo que no se puede saltar
 - Al empezar: `git pull`, `python3 herramientas/ver.py inicio` y `python3 herramientas/verificar.py`.
+- Quien sigue el backend (José) empieza por `pendientes/TRASPASO-jose.md`.
 - Requisitos del maestro en `requisitos/proyecto-final.md` (E-01…E-40); ganan sobre cualquier preferencia.
 - Antes de proponer algo, buscar si ya se decidió: `python3 herramientas/ver.py decisiones [tema]`.
 - Registros (decisiones, preguntas, tareas, bitácora) solo con `python3 herramientas/nuevo.py`; nunca crear el archivo a mano ni inventar un ID.

@@ -14,6 +14,7 @@ Este vault es la fuente de verdad del proyecto final **SecureVault** (Aspectos d
 |---|---|
 | qué exige el maestro (E-01…E-40) | `requisitos/proyecto-final.md` |
 | qué existe, qué falta, qué está probado | `ESTADO.md` |
+| traspaso del backend a José (qué sigue, reglas, variables) | `pendientes/TRASPASO-jose.md` |
 | capas, canales, módulos, flujo de una orden | `diseno/arquitectura.md` |
 | cada control de seguridad y su estado; matriz OWASP | `diseno/seguridad.md` |
 | tablas y usuario de menor privilegio | `diseno/base-datos.md` |
