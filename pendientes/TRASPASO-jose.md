@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (main con el PR #10 fusionado, que trae el #11; 326 tests contra MySQL 8.0.46)
+verificado: 2026-12-11 7 a. m. (main en d84a5b4 con el PR #12 del cliente; 326 tests del Core contra MySQL 8.0.46)
 ---
 # Traspaso del backend a José
 
@@ -9,7 +9,8 @@ Angel cerró su sesión el 11/dic y pidió dejarle a José (clave `jose`) lo que
 ## Cómo quedó
 - `main` tiene: script SQL (PR #1), Core con TLS, HMAC del proxy, anti-replay, errores con folio, bitácora encadenada (fases 1 a 4b) y verificación de contraseñas (5a, PR #9).
 - **PR #10 fusionado en `main`** (11/dic): LOGIN con bloqueo progresivo (5b, D-023a) y línea de 3 MiB con compuerta para líneas grandes (PR #11, D-024a). Qodana solo repite avisos conocidos (`Optional` en campos, que Angel decidió conservar).
-- Detalle de cada paquete: [[sistemas]]. Estado de cada control: [[seguridad]]. Pendientes: `python3 herramientas/ver.py tareas` (T-03a, T-04a).
+- **Revisión del 11/dic, 7 a. m.:** desde el traspaso no hay commits, ramas ni PRs de José en el código ni en el vault. Hay una rama `feature/security-client-validation` sin commits propios (igual a `main`). Angel Espinosa fusionó el cliente (PR #12): pantallas y validación, con login de demostración y sin conexión (T-05a). Para que el cliente funcione hacen falta, en este orden, el proxy (punto 5), la 5c y la 5d.
+- Detalle de cada paquete: [[sistemas]]. Estado de cada control: [[seguridad]]. Pendientes: `python3 herramientas/ver.py tareas` (T-03a, T-04a, T-05a).
 
 ## Lo que falta del backend (en este orden, plan de D-022a)
 1. **5c TOTP** (MFA, E-13, E-14): el secreto TOTP está cifrado en `usuarios`; el teclado virtual es del cliente.

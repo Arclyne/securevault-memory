@@ -6,13 +6,20 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 27cebf404de1 modulos=2 java=124 tablas=5 grants=7
+huella: 46318d789d91 modulos=3 java=140 tablas=5 grants=7
 
 # modulos
+SecureVault-Cliente 22 archivos
 SecureVault-Core 127 archivos
 sql 2 archivos
 
 # paquetes
+SecureVault-Cliente:mx.uv.fei.securevault.client
+SecureVault-Cliente:mx.uv.fei.securevault.client.controller
+SecureVault-Cliente:mx.uv.fei.securevault.client.crypto
+SecureVault-Cliente:mx.uv.fei.securevault.client.domain
+SecureVault-Cliente:mx.uv.fei.securevault.client.navigation
+SecureVault-Cliente:mx.uv.fei.securevault.client.session
 SecureVault-Core:mx.uv.fei.securevault.core
 SecureVault-Core:mx.uv.fei.securevault.core.audit
 SecureVault-Core:mx.uv.fei.securevault.core.config
@@ -24,6 +31,46 @@ SecureVault-Core:mx.uv.fei.securevault.core.security
 SecureVault-Core:mx.uv.fei.securevault.core.user
 
 # clases
+## SecureVault-Cliente
+ClientApplication | mx.uv.fei.securevault.client | class ClientApplication | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/ClientApplication.java
+  api: void start(Stage primaryStage); static void main(String[] args)
+  usa: mx.uv.fei.securevault.client.navigation.ViewNavigator
+AuditorController | mx.uv.fei.securevault.client.controller | class AuditorController | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/controller/AuditorController.java
+  api: AuditorController(ViewNavigator navigator, UserSession session)
+  usa: mx.uv.fei.securevault.client.navigation.ViewNavigator, mx.uv.fei.securevault.client.session.UserSession
+AuthorizerController | mx.uv.fei.securevault.client.controller | class AuthorizerController | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/controller/AuthorizerController.java
+  api: AuthorizerController(ViewNavigator navigator, UserSession session)
+  usa: mx.uv.fei.securevault.client.navigation.ViewNavigator, mx.uv.fei.securevault.client.session.UserSession
+LoginController | mx.uv.fei.securevault.client.controller | class LoginController | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/controller/LoginController.java
+  api: LoginController(ViewNavigator navigator)
+  usa: mx.uv.fei.securevault.client.domain.Role, mx.uv.fei.securevault.client.navigation.ViewNavigator, mx.uv.fei.securevault.client.session.UserSession
+MfaController | mx.uv.fei.securevault.client.controller | class MfaController | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/controller/MfaController.java
+OperatorController | mx.uv.fei.securevault.client.controller | class OperatorController | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/controller/OperatorController.java
+  api: OperatorController(ViewNavigator navigator, UserSession session)
+  usa: mx.uv.fei.securevault.client.crypto.Sha256Hasher, mx.uv.fei.securevault.client.domain.Amount, mx.uv.fei.securevault.client.domain.Beneficiary, mx.uv.fei.securevault.client.domain.Description, mx.uv.fei.securevault.client.domain.SupportingDocument, mx.uv.fei.securevault.client.navigation.ViewNavigator, mx.uv.fei.securevault.client.session.UserSession
+Sha256Hasher | mx.uv.fei.securevault.client.crypto | class Sha256Hasher | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/crypto/Sha256Hasher.java
+  api: static String hashToHex(byte[] data)
+  seguridad/red: MessageDigest
+Amount | mx.uv.fei.securevault.client.domain | class Amount | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/domain/Amount.java
+  api: Amount(String rawValue); BigDecimal getValue()
+Beneficiary | mx.uv.fei.securevault.client.domain | class Beneficiary | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/domain/Beneficiary.java
+  api: Beneficiary(String rawValue); String getValue()
+Description | mx.uv.fei.securevault.client.domain | class Description | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/domain/Description.java
+  api: Description(String rawValue); String getValue()
+Role | mx.uv.fei.securevault.client.domain | enum Role | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/domain/Role.java
+  api: String getDatabaseValue(); String getDisplayName()
+SupportingDocument | mx.uv.fei.securevault.client.domain | class SupportingDocument | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/domain/SupportingDocument.java
+  api: static SupportingDocument fromFile(File file); String getFileName(); byte[] getContent()
+Username | mx.uv.fei.securevault.client.domain | class Username | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/domain/Username.java
+  api: Username(String rawValue); static String getValue()
+View | mx.uv.fei.securevault.client.navigation | enum View | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/navigation/View.java
+  api: String getFileName(); String getTitle()
+ViewNavigator | mx.uv.fei.securevault.client.navigation | class ViewNavigator | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/navigation/ViewNavigator.java
+  api: ViewNavigator(Stage stage); void showLogin(); void startSession(UserSession session)
+  usa: mx.uv.fei.securevault.client.controller.AuditorController, mx.uv.fei.securevault.client.controller.AuthorizerController, mx.uv.fei.securevault.client.controller.LoginController, mx.uv.fei.securevault.client.controller.OperatorController, mx.uv.fei.securevault.client.domain.Role, mx.uv.fei.securevault.client.session.UserSession
+UserSession | mx.uv.fei.securevault.client.session | class UserSession | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/session/UserSession.java
+  api: UserSession(String username, Role role); String getUsername(); Role getRole(); String getSummary()
+  usa: mx.uv.fei.securevault.client.domain.Role
 ## SecureVault-Core
 Main | mx.uv.fei.securevault.core | class Main | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/Main.java
   api: static void main(String[] args)
@@ -351,6 +398,12 @@ GRANT SELECT, INSERT ON securevault.tokens_revocados TO 'securevault_app'@'127.0
 GRANT SELECT, INSERT ON securevault.bitacora_seguridad TO 'securevault_app'@'127.0.0.1';
 
 # otros
+SecureVault-Cliente/pom.xml
+SecureVault-Cliente/src/main/resources/mx/uv/fei/securevault/client/view/AuditorView.fxml
+SecureVault-Cliente/src/main/resources/mx/uv/fei/securevault/client/view/AuthorizerView.fxml
+SecureVault-Cliente/src/main/resources/mx/uv/fei/securevault/client/view/LoginView.fxml
+SecureVault-Cliente/src/main/resources/mx/uv/fei/securevault/client/view/MfaView.fxml
+SecureVault-Cliente/src/main/resources/mx/uv/fei/securevault/client/view/OperatorView.fxml
 SecureVault-Core/config.properties
 SecureVault-Core/pom.xml
 SecureVault-Core/src/main/resources/simplelogger.properties

@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (main con el PR #10 fusionado, que trae el #11; 326 tests contra MySQL 8.0.46)
+verificado: 2026-12-11 (main en d84a5b4, con el PR #12 del cliente; tests del Core: 326 contra MySQL 8.0.46; el cliente no se compiló ni se corrió desde aquí)
 ---
 # Qué hace cada parte del código
 
@@ -9,8 +9,14 @@ Nota a mano: el porqué y el para qué de cada módulo, paquete y tabla. El inve
 Repo: `Arclyne/securevault` (D-003a). Copia local de Angel: `~/securevault`.
 
 ## Módulos
-- `SecureVault-Cliente`: cliente JavaFX de los tres roles. Vacío.
-- `SecureVault-Consola`: proxy/firewall de consola. Vacío.
+- `SecureVault-Cliente`: cliente JavaFX de los tres roles, de Angel Espinosa (PR #12, fusionado el 11/dic 01:56). Maven, Java 8 (JavaFX del JDK 8), Gson 2.9.1 y JUnit 5.10.5, pero **sin tests**. Por ahora solo pantallas y validación local: no se conecta a nada (T-05a).
+  - `mx.uv.fei.securevault.client`: `ClientApplication` arranca JavaFX y abre el login.
+  - `mx.uv.fei.securevault.client.controller`: un controlador por vista. `LoginController` es **de demostración**: entra con cualquier usuario que empiece con `operador`, `autorizador` o `auditor` y no revisa la contraseña. `MfaController` tiene el teclado virtual con los métodos vacíos. `OperatorController` valida monto, beneficiario, descripción y documento, y muestra el SHA-256 del archivo; "Firmar y enviar" aún no firma ni envía. `AuthorizerController` y `AuditorController` solo tienen la vista y botones vacíos.
+  - `mx.uv.fei.securevault.client.crypto`: `Sha256Hasher` (hash hexadecimal del documento, para mostrarlo).
+  - `mx.uv.fei.securevault.client.domain`: primitivas que validan al construirse y lanzan `IllegalArgumentException`: `Amount` (hasta 8 enteros y 2 decimales, mayor a cero), `Beneficiary`, `Description`, `Username`, `Role` y `SupportingDocument` (PNG, JPG o PDF por bytes mágicos, 2 MB máx., nombre de 100 caracteres máx., como se acordó en D-024a).
+  - `mx.uv.fei.securevault.client.navigation`: `View` (las vistas FXML) y `ViewNavigator` (cambia de vista y manda a cada rol a su pantalla de inicio).
+  - `mx.uv.fei.securevault.client.session`: `UserSession` (usuario y rol de la sesión abierta).
+- `SecureVault-Consola`: proxy/firewall de consola. Vacío (solo `.gitkeep` al 11/dic, 7 a. m.).
 - `SecureVault-Core`: servidor central. Proyecto Maven de IntelliJ creado por Angel (GroupId `mx.uv.fei`, Java 8) con Gson 2.9.1, Connector/J 8.0.33, SLF4J 2.0.16 y JUnit 5.10.5. Por subfases: 1 en `feature/core-skeleton`, 2 y 2b (correcciones del asesor) fusionadas en `main` (PR #2); 3a (HMAC del proxy y errores con folio) fusionada en `main` (PR #3); 3b (anti-replay y despacho por mapa), 3c y 3d (dos rondas de observaciones de Fable) fusionadas en `main` (PR #4).
   - `mx.uv.fei.securevault.core`: `Main` carga `config.properties`, comprueba MySQL, verifica la bitácora completa con el ancla (INFO, WARN o ERROR; sale con código 4 si no puede verificarla), abre el servidor TLS y lo detiene al cerrar la JVM; la contraseña del keystore se borra en un `finally` (D-020a).
   - `mx.uv.fei.securevault.core.config`: `AppConfigLoader` lee `config.properties` y las variables de entorno y valida (SRP, D-012a); `AppConfig` solo guarda la configuración (host, puerto, keystore, hilos, bytes por línea, plazo por solicitud, vida máxima por conexión, URL, usuario y las dos contraseñas como `Secret`). `ConfigException` encadena la causa.
