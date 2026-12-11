@@ -1,6 +1,6 @@
 ---
 tipo: estado
-verificado: 2026-12-11 11:55 a. m. (GitHub: main en b264b87, PR #21 a #32 fusionados; cliente leído, no compilado; tests del Core en el contenedor con la rama del #28)
+verificado: 2026-12-11 1:50 p. m. (PR #33 y #34 del cliente: compilados con OpenJFX 21 y probados en vivo en el contenedor; main en b264b87)
 ---
 # Estado
 
@@ -23,13 +23,13 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
   - `LIST_PENDING_ORDERS` y `GET_ORDER`, que vuelven a verificar cada orden (D-037j).
   - El Core escucha en la IP de la red local (D-039j).
 - Core, dictamen y auditor (D-040a, D-041a): todo en `main` (PR #23 a #28; #24-#26 entraron dentro del #27). 1421 tests en verde en el contenedor (MySQL 8.0.46 incluido). Ajuste menor de Qodana en el PR #29.
-- Cliente JavaFX (`SecureVault-Cliente`, PR #12 de Angel Espinosa): vistas de login, MFA, operador, autorizador y auditor, navegación por rol y validación del formulario de orden y del documento. PR #20 y #22 corrigieron `Username` y `Amount` y validan el usuario antes de armar la ruta del keystore. PR #32 agrega `ProxyClient` con el paquete `channel` copiado del proxy, pero ninguna vista lo usa: sigue el login de demostración (T-05a). Dos tests.
+- Cliente JavaFX (`SecureVault-Cliente`, PR #12 de Angel Espinosa): vistas de login, MFA, operador, autorizador y auditor, navegación por rol y validación del formulario de orden y del documento. PR #20 y #22 corrigieron `Username` y `Amount` y validan el usuario antes de armar la ruta del keystore. PR #32 agrega `ProxyClient` con el paquete `channel` copiado del proxy. PR #33 (abierto): login real con TOTP por el proxy y LOGOUT. PR #34 (abierto, fusionar después del #33): el operador firma y envía `CREATE_ORDER`; probado en vivo en el contenedor (cliente → proxy → Core con MySQL). 39 tests del cliente. Autorizador y auditor: cada uno en su propio hilo (11/dic tarde).
 - Lo recopilado del curso en Eminus: 25 temas con las presentaciones C01–C21 leídas (copia en `curso/material/`), 19 actividades y lo que espera el maestro, con la cita del 11/dic, 5:00 p. m., Aula 105 ([[curso]]). Extra, no requisito: Programación Segura ([[ps-curso]]).
 
 ## No existe todavía
 - Core: Hallazgos de Fable sin aplicar (T-13j). `clientIp` sin decidir (Q-01j).
 - Proxy (`SecureVault-Consola`, D-033a): completo en código. Subfases 1 y 2a en `main` (PR #13 y #14); 2b llave y anti-replay (PR #16), 3a escucha con límites por IP (PR #17), 3b pipeline y contrato de errores (PR #18, D-035a), 4 prueba de punta a punta y guía `LEEME.md` (PR #19), fusionados en `main` (72a4fb9). 217 tests en Java 21. Probado con el Core real en una PC (D-039j); probado en JDK 8 en una PC (11/dic); sin probar en tres computadoras (T-12j).
-- Cliente: que las vistas usen `ProxyClient` (PR #32) y el MFA real (T-05a). Ya firma con su llave en el formato de D-038j, pero no manda la orden ni conserva el folio firmado. Tampoco tiene los cambios de protocolo de 5c, 5d y 6 (T-09j).
+- Cliente: pantallas del autorizador (LIST_PENDING_ORDERS, GET_ORDER, DECIDE_ORDER) y del auditor (LIST_AUDIT_LOG, VERIFY_INTEGRITY), en sus hilos. El login (PR #33) y crear orden (PR #34) esperan fusión. Sin probar en la Mac del usuario.
 - Documentación de ingeniería y de seguridad, y las tres pruebas (T-11j).
 
 ## Probado
