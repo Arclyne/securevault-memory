@@ -3,7 +3,7 @@ tipo: decision
 id: D-026j
 fecha: 2026-12-11
 autor: jose
-estado: vigente
+estado: reemplazada por D-033a (dónde vive el proxy y quién lo hace)
 tema: arquitectura
 ---
 # D-026j · Proxy en el mismo proyecto Maven que el Core

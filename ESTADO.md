@@ -1,6 +1,6 @@
 ---
 tipo: estado
-verificado: 2026-12-11 8 a. m. (repo de código: main en d84a5b4 con el PR #12 del cliente; rama feature/core-field-cipher de José en a769af6 más la 6b2 sin commit)
+verificado: 2026-12-11 8 a. m.; proxy 2026-12-11 8:05 a. m. (PR #13); (repo de código: main en d84a5b4 con el PR #12 del cliente; rama feature/core-field-cipher de José en a769af6 más la 6b2 sin commit)
 ---
 # Estado
 
@@ -19,7 +19,7 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
 
 ## No existe todavía
 - Core: autorizar o rechazar órdenes (6c, T-06j) y auditor (7, T-07j).
-- Proxy: vacío; irá dentro del proyecto del Core (D-026j, T-08j).
+- Proxy (`SecureVault-Consola`, D-033a): solo la subfase 1, reenvío firmado al Core (PR #13, sin fusionar); faltan el híbrido, la escucha con límites y la prueba de punta a punta (T-08j).
 - Cliente: conexión al proxy, cifrado híbrido, llave RSA en keystore local, firma de órdenes y MFA real (T-05a); tampoco tiene los cambios de protocolo de 5c, 5d y 6 (T-09j).
 - Documentación de ingeniería y de seguridad, y las tres pruebas (T-11j).
 

@@ -7,6 +7,7 @@ estado: pendiente
 grupo: construir
 ---
 # T-08j · Proxy dentro del proyecto del Core
+- Cambio (11/dic, D-033a): lo hace Angel en `SecureVault-Consola`, no dentro del Core. C1 (firma y reenvío por TLS) en el PR #13.
 - hecho cuando: existen C1 a C4 de D-026j: el proxy firma con HMAC y Access Key ID y reenvía por TLS con `core.cer` fijado (C1); escucha al cliente con el híbrido por mensaje, anti-replay, trama máxima de unos 3.8 MB, plazos y límite de conexiones y peticiones por IP (C2, E-10, E-16 a E-19, también T-04a); el cliente manda sus peticiones por el proxy (C3, con T-05a); prueba de punta a punta con evidencias (C4, E-35 y E-37).
 - Ojo: el plan del proxy se escribió antes de la 5c y la 5d; ahora el LOGIN del cliente debe mandar `totpCode` y cada acción el `token` (T-09j).
 - bloqueada por: nada.
