@@ -6,29 +6,31 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 9d714869edff modulos=2 java=3 tablas=5 grants=7
+huella: 389bfcd8c217 modulos=2 java=5 tablas=5 grants=7
 
 # modulos
-SecureVault-Core 5 archivos
+SecureVault-Core 7 archivos
 sql 1 archivos
 
 # paquetes
 SecureVault-Core:mx.uv.fei.securevault.core
 SecureVault-Core:mx.uv.fei.securevault.core.config
-SecureVault-Core:mx.uv.fei.securevault.core.datos
+SecureVault-Core:mx.uv.fei.securevault.core.data
 
 # clases
 ## SecureVault-Core
 Main | mx.uv.fei.securevault.core | class Main | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/Main.java
   api: static void main(String[] args)
-  usa: mx.uv.fei.securevault.core.config.Configuracion, mx.uv.fei.securevault.core.datos.ConexionBD
-  seguridad/red: PreparedStatement
-Configuracion | mx.uv.fei.securevault.core.config | class Configuracion | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/config/Configuracion.java
-  api: static Configuracion cargar(String rutaArchivo); int getPuertoServidor(); String getUrlBaseDatos(); String getUsuarioBaseDatos(); char[] copiarPasswordBaseDatos(); void limpiarSecretos()
-  seguridad/red: System.getenv
-ConexionBD | mx.uv.fei.securevault.core.datos | class ConexionBD | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/datos/ConexionBD.java
-  api: ConexionBD(Configuracion configuracion); Connection abrir()
-  usa: mx.uv.fei.securevault.core.config.Configuracion
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.data.DatabaseConnection
+AppConfig | mx.uv.fei.securevault.core.config | class AppConfig | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/config/AppConfig.java
+  api: static AppConfig load(String filePath); static AppConfig load(String filePath, Function<String, String> environment); int getServerPort(); String getDatabaseUrl(); String getDatabaseUser(); char[] copyDatabasePassword(); void clearSecrets()
+DatabaseConnection | mx.uv.fei.securevault.core.data | class DatabaseConnection | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/data/DatabaseConnection.java
+  api: DatabaseConnection(AppConfig config); Connection open()
+  usa: mx.uv.fei.securevault.core.config.AppConfig
+AppConfigTest | mx.uv.fei.securevault.core.config | sin tipo público | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/config/AppConfigTest.java
+DatabaseConnectionTest | mx.uv.fei.securevault.core.data | sin tipo público | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/data/DatabaseConnectionTest.java
+  usa: mx.uv.fei.securevault.core.config.AppConfig
+  seguridad/red: PreparedStatement, System.getenv
 
 # tablas
 roles: id, nombre | sql/securevault.sql

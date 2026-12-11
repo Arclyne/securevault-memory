@@ -14,8 +14,10 @@ Las reglas y convenciones completas están en `CLAUDE.md`: léelo entero antes d
 
 ## Reglas de código
 - Java JDK 8 (sin `var`, records ni APIs posteriores), JavaFX, consola, sockets TCP/IP, MySQL.
+- Código en inglés: paquetes, clases, métodos, variables, constantes, claves de configuración y tests. En español solo tablas y columnas de MySQL y los mensajes que ve el usuario.
+- Verificar con tests de JUnit 5.10.x, no desde el `Main`.
 - Código sin comentarios.
 - Ningún rastro de IA en código, archivos, commits, PRs ni mensajes: sin `Co-Authored-By`, firmas, enlaces de sesión ni menciones de IA.
 - Secretos nunca en `String` ni en el repo: `char[]`/`byte[]` + `Arrays.fill`; PSK y contraseñas desde variables de entorno.
 - Solo PreparedStatement.
-- Notas en español; código e identificadores en inglés.
+- Notas en español.

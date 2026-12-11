@@ -12,10 +12,11 @@ Repo: `Arclyne/securevault` (D-003a). Copia local de Angel: `~/securevault`.
 - `SecureVault-Cliente`: cliente JavaFX de los tres roles. Vacío.
 - `SecureVault-Consola`: proxy/firewall de consola. Vacío.
 - `SecureVault-Core`: servidor central con JDBC. Proyecto Maven de IntelliJ creado por Angel (GroupId `mx.uv.fei`, Java 8) con Gson 2.9.1 y Connector/J 8.0.33. Se construye por subfases (rama `fase-2-core`):
-  - `mx.uv.fei.securevault.core`: `Main` carga `config.properties`, abre una conexión y comprueba que MySQL responde y que la conexión va cifrada con TLS. Sin sockets todavía.
-  - `mx.uv.fei.securevault.core.config`: `Configuracion` lee puerto y JDBC del archivo y la contraseña de `SV_DB_PASSWORD` como `char[]`.
-  - `mx.uv.fei.securevault.core.datos`: `ConexionBD` abre conexiones JDBC con el usuario de menor privilegio.
-- `sql`: `securevault.sql` crea la base, las tablas, el usuario `securevault_app` y los usuarios de prueba; `LEEME.md` explica cómo cargarlo. Rama `fase-1-base-de-datos`, sin fusionar.
+  - `mx.uv.fei.securevault.core`: `Main` carga `config.properties` y abre y cierra una conexión a MySQL. Sin sockets todavía.
+  - `mx.uv.fei.securevault.core.config`: `AppConfig` lee `server.port`, `db.url` y `db.user` del archivo y la contraseña de `SV_DB_PASSWORD` como `char[]`; `clearSecrets` la pone en cero.
+  - `mx.uv.fei.securevault.core.data`: `DatabaseConnection` abre conexiones JDBC con el usuario de menor privilegio.
+  - Tests JUnit 5: `AppConfigTest` (9, unitarios) y `DatabaseConnectionTest` (3 roles y sesión TLS; se salta sin `SV_DB_PASSWORD`).
+- `sql`: `securevault.sql` crea la base, las tablas, el usuario `securevault_app` y los usuarios de prueba; `LEEME.md` explica cómo cargarlo. Fusionado en `main` (PR #1).
 
 ## Tablas (porqué en [[base-datos]])
 - `roles`: catálogo fijo de los tres perfiles.

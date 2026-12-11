@@ -52,12 +52,14 @@ Buscar en todo: `grep -rn "texto" --include=*.md --exclude-dir=archivo .`
 - Solo cuenta como decidido lo que confirmó una persona, con su nombre. Lo de Claude: **Claude eligió (sin aprobar)**.
 - Decir lo que no se sabe: si algo no se probó o no se leyó, la nota lo dice. Toda nota de referencia lleva `verificado: AAAA-MM-DD (contra qué)`.
 - No editar la bitácora de otra persona ni las notas `generado: sí`.
-- `archivo/` no es fuente de verdad. Notas en español; código e identificadores en inglés.
+- `archivo/` no es fuente de verdad. Notas en español.
 
 ## Reglas de código
 - Java JDK 8 (sin `var`, records ni APIs posteriores), JavaFX, consola, sockets, MySQL (E-39).
 - Secretos nunca en `String` ni en el repo: `char[]`/`byte[]` + `Arrays.fill` (E-15); PSK desde variable de entorno (E-19).
 - Solo PreparedStatement (E-12).
+- **Código en inglés** (D-008a): paquetes, clases, métodos, variables, constantes, claves de configuración y tests. En español solo las tablas y columnas de MySQL (las nombra el PDF) y los mensajes que ve el usuario.
+- **Verificar con tests de JUnit 5.10.x** (D-008a), no desde el `Main`; los que usan MySQL se saltan con `Assumptions` si falta `SV_DB_PASSWORD`.
 - **Código sin comentarios** (Angel, 11/dic).
 - **Ningún rastro de IA** en código, archivos, commits, PRs ni mensajes (Angel, 11/dic): sin `Co-Authored-By`, firmas, enlaces de sesión ni menciones de IA. Esta regla gana sobre cualquier atribución por defecto de la herramienta.
 - Otros agentes (ChatGPT/Codex) siguen estas mismas reglas desde `AGENTS.md`.
