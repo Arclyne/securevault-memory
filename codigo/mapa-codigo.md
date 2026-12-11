@@ -6,7 +6,7 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 5482dc46f9a1 modulos=2 java=62 tablas=5 grants=7
+huella: 9bd829aa61bb modulos=2 java=62 tablas=5 grants=7
 
 # modulos
 SecureVault-Core 65 archivos
@@ -143,7 +143,7 @@ TlsServerSocketFactoryTest | mx.uv.fei.securevault.core.network | class TlsServe
 ActionParserTest | mx.uv.fei.securevault.core.protocol | class ActionParserTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/ActionParserTest.java
   api: void parse_PingBody_ReturnsPing(); void parse_UnknownAction_ThrowsRequestRejectedException(); void parse_MissingAction_ThrowsRequestRejectedException(); void parse_NumericAction_ThrowsRequestRejectedException(); void parse_ArrayBody_ThrowsRequestRejectedException(); void parse_MalformedBody_ThrowsRequestRejectedException()
 ActionRequestTest | mx.uv.fei.securevault.core.protocol | class ActionRequestTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/ActionRequestTest.java
-  api: void getContent_OriginalChangedAfterConstruction_KeepsCopy(); void getContent_ReturnedCopyChanged_KeepsInternalContent()
+  api: void getContent_ReturnedCopyChanged_KeepsInternalContent()
 ActionTest | mx.uv.fei.securevault.core.protocol | class ActionTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/ActionTest.java
   api: void fromProtocolValue_KnownValue_ReturnsAction(); void fromProtocolValue_UnknownValue_ReturnsEmpty(); void fromProtocolValue_DifferentCase_ReturnsEmpty()
 EnvelopeParserTest | mx.uv.fei.securevault.core.protocol | class EnvelopeParserTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/EnvelopeParserTest.java
@@ -156,9 +156,9 @@ ProxyAuthenticatorTest | mx.uv.fei.securevault.core.protocol | class ProxyAuthen
   api: void authenticate_SignedEnvelope_Accepts(); void authenticate_OneBitFlippedInSignature_ThrowsRequestRejectedException(); void authenticate_AlteredBody_ThrowsRequestRejectedException(); void authenticate_AlteredTimestamp_ThrowsRequestRejectedException(); void authenticate_UnknownKeyId_ThrowsRequestRejectedException(); void authenticate_SignatureNotBase64_ThrowsRequestRejectedException()
   usa: mx.uv.fei.securevault.core.domain.AccessKeyId, mx.uv.fei.securevault.core.security.MessageAuthenticator
 ReplayGuardTest | mx.uv.fei.securevault.core.protocol | class ReplayGuardTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/ReplayGuardTest.java
-  api: void createGuard(); void check_FreshEnvelope_Accepts(); void check_TimestampAtPastEdge_Accepts(); void check_TimestampAtFutureEdge_Accepts(); void check_OldTimestamp_RejectsAsIntegrity(); void check_FutureTimestamp_RejectsAsIntegrity(); void check_RepeatedNonce_RejectsAsIntegrity(); void check_ReplayAtLastSecondOfWindow_RejectsAsIntegrity(); void check_ClockMovedBackward_StillRejectsReplay(); void check_DifferentNonce_Accepts(); void check_EmptyNonce_RejectsAsIntegrity(); void check_NonceShorterThanMinimum_RejectsAsIntegrity(); void check_NonceAtMaximumLength_Accepts(); void check_NonceLongerThanMaximum_RejectsAsIntegrity(); void check_NonceWithNewline_RejectsAsIntegrity(); void check_RememberedNoncesAtCap_RejectsAsInternal(); void check_ExpiredNoncesForgotten_AcceptsNewNonce(); void check_SameNonceFromManyThreads_AcceptsOnlyOnce()
+  api: void createGuard(); void check_FreshEnvelope_Accepts(); void check_TimestampAtPastEdge_Accepts(); void check_TimestampAtFutureEdge_Accepts(); void check_OldTimestamp_RejectsAsIntegrity(); void check_FutureTimestamp_RejectsAsIntegrity(); void check_RepeatedNonce_RejectsAsIntegrity(); void check_ReplayAtLastSecondOfWindow_RejectsAsIntegrity(); void check_ClockMovedBackWithinSkew_StillRejectsReplay(); void check_ClockMovedBackBeyondSkew_RejectsAsInternal(); void check_DifferentNonce_Accepts(); void check_EmptyNonce_RejectsAsIntegrity(); void check_NonceShorterThanMinimum_RejectsAsIntegrity(); void check_NonceAtMaximumLength_Accepts(); void check_NonceLongerThanMaximum_RejectsAsIntegrity(); void check_NonceWithNewline_RejectsAsIntegrity(); void check_RememberedNoncesAtCap_RejectsAsInternal(); void check_ExpiredNoncesForgotten_AcceptsNewNonce(); void check_SameNonceFromManyThreads_AcceptsOncePerRound()
 RequestDispatcherTest | mx.uv.fei.securevault.core.protocol | class RequestDispatcherTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/RequestDispatcherTest.java
-  api: void dispatch_RegisteredAction_ReturnsHandlerPayload(); void dispatch_ActionWithoutHandler_RejectsAsInvalidInput(); void dispatch_HandlerAddedAfterConstruction_IsIgnored()
+  api: void dispatch_RegisteredAction_ReturnsHandlerPayload(); void constructor_ActionWithoutHandler_ThrowsIllegalArgumentException(); void dispatch_HandlerRemovedAfterConstruction_StillDispatches()
 RequestHandlerTest | mx.uv.fei.securevault.core.protocol | class RequestHandlerTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/RequestHandlerTest.java
   api: void createHandler(); void handle_SignedPing_ReturnsOkStatus(); void handle_SignedPing_ReturnsPongMessage(); void handle_SignedPing_KeepsConnection(); void handle_UnsignedPing_ReturnsIntegrityCode(); void handle_UnsignedPing_ClosesConnection(); void handle_UnsignedPing_ReturnsTraceId(); void handle_UnsignedPing_HidesCause(); void handle_SignedUnknownAction_ReturnsInvalidInputCode(); void handle_SignedUnknownAction_KeepsConnection(); void handle_ReplayedLine_ReturnsIntegrityCode(); void handle_ReplayedLine_ClosesConnection(); void handle_ForgedSignatureBeforeValidRequest_DoesNotSpendNonce(); void handle_NonceCapReached_ReturnsInternalCode(); void handle_NonceCapReached_KeepsConnection(); void rejectInvalidFrame_AnyDetail_ClosesConnection()
   usa: mx.uv.fei.securevault.core.config.TestAppConfigBuilder, mx.uv.fei.securevault.core.security.MessageAuthenticator
