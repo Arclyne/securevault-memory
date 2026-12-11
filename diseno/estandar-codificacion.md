@@ -66,4 +66,4 @@ Prohibido `System.out.println`; se usa el Logger con niveles INFO, WARN y ERROR 
 - **Sin Javadoc ni comentarios** (D-006a): Angel eligió el 11/dic "Seguir sin Javadoc"; el estándar lo permite porque el Javadoc es opcional.
 - **Logger**: SLF4J 2.0.16 con `slf4j-simple` (los niveles INFO, WARN y ERROR del PDF). Claude eligió (sin aprobar).
 - **Inyección de dependencias**: el contenedor `etiquette` no existe en este proyecto; se inyecta por constructor a mano. Claude eligió (sin aprobar).
-- Mensajes al usuario en español (D-008a).
+- Mensajes al usuario en español (D-008a). Mensajes de log y de excepciones en inglés y en constantes (D-017a).
