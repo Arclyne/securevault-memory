@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (rama `feature/core-password-verification`, PR #9 sobre main con la 4b; 249 tests contra MySQL 8.0.46)
+verificado: 2026-12-11 (main con las fases 1 a 5a, PR #9 fusionado; 249 tests contra MySQL 8.0.46)
 ---
 # Qué hace cada parte del código
 
