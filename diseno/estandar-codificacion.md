@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (PDF "Estándar de Codificación" v2 de Angel Aguilar y José Prior, leído completo; aplicado al Core en la rama fase-2-core)
+verificado: 2026-12-11 (convención de ramas y commits agregada; PDF "Estándar de Codificación" v2 de Angel Aguilar y José Prior, leído completo; aplicado al Core en la rama fase-2-core)
 ---
 # Estándar de codificación
 
@@ -51,6 +51,10 @@ Prohibido `System.out.println`; se usa el Logger con niveles INFO, WARN y ERROR 
 
 ## Inyección de dependencias y módulos (§9, §12)
 - El PDF usa un contenedor propio (`mx.uv.fei.config.annotation.etiquette` con `@Component`, `@Inject`, `@Provide`) y submódulos de infraestructura agnósticos con genéricos `<T>`.
+
+## Ramas y commits (no está en el PDF; D-010a)
+- Ramas con **Conventional Branch** (conventional-branch.github.io): `main` es la rama estable; el trabajo va en `feature/`, `bugfix/`, `hotfix/`, `release/` o `chore/` seguido de una descripción en inglés, minúsculas y kebab-case (`feature/core-tls-socket`). Cada rama entra a `main` por PR.
+- Commits con **Conventional Commits** (conventionalcommits.org): `tipo(alcance): descripción` en inglés y en imperativo, con tipos `feat`, `fix`, `test`, `refactor`, `docs`, `build`, `chore`; alcance = módulo (`core`, `proxy`, `client`, `db`). Ejemplo: `feat(core): add TLS server socket`. En el vault (notas en español) se mantiene el mismo formato con la descripción en español: `docs: anotar subfase 2`.
 
 ## Adaptación a SecureVault
 - **Java 8 manda (E-39)**: no hay `record` (§3.8: los inmutables van como `final class` con campos `final`), ni variable sin nombre `_` (§3.6), ni `Stream.toList()` (se usa `collect(Collectors.toList())`).
