@@ -6,10 +6,10 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 621b62f3dcb7 modulos=2 java=78 tablas=5 grants=7
+huella: 6c55dec33184 modulos=2 java=86 tablas=5 grants=7
 
 # modulos
-SecureVault-Core 81 archivos
+SecureVault-Core 89 archivos
 sql 2 archivos
 
 # paquetes
@@ -26,13 +26,16 @@ SecureVault-Core:mx.uv.fei.securevault.core.security
 ## SecureVault-Core
 Main | mx.uv.fei.securevault.core | class Main | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/Main.java
   api: static void main(String[] args)
-  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.config.ConfigException, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.network.CoreServer
+  usa: mx.uv.fei.securevault.core.audit.AuditChainStatus, mx.uv.fei.securevault.core.audit.AuditLog, mx.uv.fei.securevault.core.audit.AuditLogFactory, mx.uv.fei.securevault.core.audit.AuditVerification, mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.config.ConfigException, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.network.CoreServer, mx.uv.fei.securevault.core.protocol.AuditFailureException
 AuditAction | mx.uv.fei.securevault.core.audit | enum AuditAction | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditAction.java
   api: String getDatabaseValue()
 AuditAnchor | mx.uv.fei.securevault.core.audit | class AuditAnchor | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditAnchor.java
   api: AuditAnchor(Path anchorFile); Optional<String> readLatestHash(); void saveLatestHash(String hash)
 AuditChain | mx.uv.fei.securevault.core.audit | class AuditChain | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditChain.java
   api: AuditChain(AuditLogRepository repository, AuditEntryHasher hasher, AuditAnchor anchor); synchronized String append(AuditLogEntry entry)
+AuditChainInspector | mx.uv.fei.securevault.core.audit | class AuditChainInspector | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditChainInspector.java
+  api: AuditChainInspector(AuditLogRepository repository, AuditChainVerifier verifier, AuditAnchor anchor); AuditVerification inspect()
+  usa: mx.uv.fei.securevault.core.protocol.AuditFailureException
 AuditChainStatus | mx.uv.fei.securevault.core.audit | enum AuditChainStatus | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditChainStatus.java
 AuditChainVerifier | mx.uv.fei.securevault.core.audit | class AuditChainVerifier | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditChainVerifier.java
   api: AuditChainVerifier(AuditEntryHasher hasher); AuditVerification verify(List<AuditLogRecord> records, Optional<String> anchorHash); AuditVerification verifyFrom(String startHash, List<AuditLogRecord> records, Optional<String> anchorHash)
@@ -43,9 +46,12 @@ AuditEntryHasher | mx.uv.fei.securevault.core.audit | class AuditEntryHasher | S
   usa: mx.uv.fei.securevault.core.security.MessageAuthenticator
 AuditLog | mx.uv.fei.securevault.core.audit | class AuditLog | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditLog.java
   api: AuditLog(AuditChain chain, Clock clock); void requestRejected(String sourceIp, ErrorCategory category, String traceId); void auditChainVerified(String auditor, String sourceIp, AuditVerification verification)
-  usa: mx.uv.fei.securevault.core.protocol.ErrorCategory
+  usa: mx.uv.fei.securevault.core.protocol.AuditFailureException, mx.uv.fei.securevault.core.protocol.AuditTrail, mx.uv.fei.securevault.core.protocol.ErrorCategory
 AuditLogEntry | mx.uv.fei.securevault.core.audit | class AuditLogEntry | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditLogEntry.java
   api: AuditLogEntry(Instant timestamp, Optional<String> user, String sourceIp, AuditAction action, AuditResult result, String detail); Instant getTimestamp(); Optional<String> getUser(); String getSourceIp(); String getAction(); String getResult(); String getDetail()
+AuditLogFactory | mx.uv.fei.securevault.core.audit | class AuditLogFactory | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditLogFactory.java
+  api: static AuditChainInspector createInspector(AppConfig config); static AuditLog createLog(AppConfig config, Clock clock)
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory
 AuditLogRecord | mx.uv.fei.securevault.core.audit | class AuditLogRecord | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditLogRecord.java
   api: AuditLogRecord(long id, AuditLogEntry entry, String previousHash, String currentHash); long getId(); AuditLogEntry getEntry(); String getPreviousHash(); String getCurrentHash()
 AuditLogRepository | mx.uv.fei.securevault.core.audit | class AuditLogRepository | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditLogRepository.java
@@ -55,7 +61,7 @@ AuditLogRepository | mx.uv.fei.securevault.core.audit | class AuditLogRepository
 AuditResult | mx.uv.fei.securevault.core.audit | enum AuditResult | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditResult.java
   api: String getDatabaseValue()
 AuditVerification | mx.uv.fei.securevault.core.audit | class AuditVerification | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditVerification.java
-  api: static AuditVerification of(AuditChainStatus status); static AuditVerification alteredAt(long entryId); AuditChainStatus getStatus(); Optional<Long> getBrokenEntryId()
+  api: static AuditVerification of(AuditChainStatus status); static AuditVerification alteredAt(long entryId); AuditChainStatus getStatus(); Optional<Long> getBrokenEntryId(); boolean isConsistent()
 AppConfig | mx.uv.fei.securevault.core.config | class AppConfig | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/config/AppConfig.java
   api: AppConfig(String serverHost, int serverPort, String keystorePath, Secret keystorePassword, int threadCount, int maxLineBytes, int requestTimeoutMillis, int connectionLifetimeMillis, String databaseUrl, String databaseUser, Secret databasePassword, AccessKeyId proxyAccessKeyId, SecretKey proxyKey, int proxyMaxClockSkewSeconds, SecretKey securityLogKey, String securityLogAnchorPath); SecretKey getSecurityLogKey(); String getSecurityLogAnchorPath(); String getServerHost(); int getServerPort(); String getKeystorePath(); Secret getKeystorePassword(); int getThreadCount(); int getMaxLineBytes(); int getRequestTimeoutMillis(); int getConnectionLifetimeMillis(); String getDatabaseUrl(); String getDatabaseUser(); Secret getDatabasePassword(); AccessKeyId getProxyAccessKeyId(); SecretKey getProxyKey(); int getProxyMaxClockSkewSeconds(); void clearSecrets()
   usa: mx.uv.fei.securevault.core.domain.AccessKeyId, mx.uv.fei.securevault.core.security.Secret
@@ -75,8 +81,8 @@ ClientConnectionHandler | mx.uv.fei.securevault.core.network | class ClientConne
   usa: mx.uv.fei.securevault.core.protocol.RequestHandler, mx.uv.fei.securevault.core.protocol.RequestOutcome
   seguridad/red: Socket
 CoreServer | mx.uv.fei.securevault.core.network | class CoreServer | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/network/CoreServer.java
-  api: static CoreServer open(AppConfig config); int getLocalPort(); void serve(); void stop()
-  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.protocol.RequestHandler, mx.uv.fei.securevault.core.protocol.RequestHandlerFactory
+  api: static CoreServer open(AppConfig config, AuditTrail auditTrail); int getLocalPort(); void serve(); void stop()
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.protocol.AuditTrail, mx.uv.fei.securevault.core.protocol.RequestHandler, mx.uv.fei.securevault.core.protocol.RequestHandlerFactory
   seguridad/red: Socket
 DeadlineInputStream | mx.uv.fei.securevault.core.network | class DeadlineInputStream | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/network/DeadlineInputStream.java
   api: DeadlineInputStream(Socket socket, int requestTimeoutMillis, int connectionLifetimeMillis); void startRequest(); int read(); int read(byte[] buffer, int offset, int length)
@@ -96,6 +102,9 @@ ActionParser | mx.uv.fei.securevault.core.protocol | class ActionParser | Secure
   api: ActionRequest parse(String body)
 ActionRequest | mx.uv.fei.securevault.core.protocol | class ActionRequest | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/ActionRequest.java
   api: ActionRequest(Action action, JsonObject content); Action getAction(); JsonObject getContent()
+AuditFailureException | mx.uv.fei.securevault.core.protocol | class AuditFailureException | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/AuditFailureException.java
+  api: AuditFailureException(String message, Throwable cause)
+AuditTrail | mx.uv.fei.securevault.core.protocol | interface AuditTrail | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/AuditTrail.java
 EnvelopeParser | mx.uv.fei.securevault.core.protocol | class EnvelopeParser | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/EnvelopeParser.java
   api: ProxyEnvelope parse(String line)
 ErrorCategory | mx.uv.fei.securevault.core.protocol | enum ErrorCategory | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/ErrorCategory.java
@@ -112,9 +121,9 @@ ReplayGuard | mx.uv.fei.securevault.core.protocol | class ReplayGuard | SecureVa
 RequestDispatcher | mx.uv.fei.securevault.core.protocol | class RequestDispatcher | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/RequestDispatcher.java
   api: RequestDispatcher(EnumMap<Action, ActionHandler> handlers); JsonObject dispatch(ActionRequest request)
 RequestHandler | mx.uv.fei.securevault.core.protocol | class RequestHandler | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/RequestHandler.java
-  api: RequestHandler(ProxyAuthenticator proxyAuthenticator, ReplayGuard replayGuard, RequestDispatcher requestDispatcher, TraceIdGenerator traceIdGenerator); RequestOutcome handle(String requestLine); RequestOutcome rejectInvalidFrame(String detail)
+  api: RequestHandler(ProxyAuthenticator proxyAuthenticator, ReplayGuard replayGuard, RequestDispatcher requestDispatcher, TraceIdGenerator traceIdGenerator, AuditTrail auditTrail); RequestOutcome handle(String requestLine, String sourceIp); RequestOutcome rejectInvalidFrame(String detail, String sourceIp)
 RequestHandlerFactory | mx.uv.fei.securevault.core.protocol | class RequestHandlerFactory | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/RequestHandlerFactory.java
-  api: static RequestHandler create(AppConfig config, Clock clock)
+  api: static RequestHandler create(AppConfig config, Clock clock, AuditTrail auditTrail)
   usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.security.MessageAuthenticator
 RequestOutcome | mx.uv.fei.securevault.core.protocol | class RequestOutcome | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/RequestOutcome.java
   api: static RequestOutcome keepConnection(String responseLine); static RequestOutcome closeConnection(String responseLine); String getResponseLine(); boolean isConnectionKept()
@@ -135,9 +144,12 @@ Secret | mx.uv.fei.securevault.core.security | class Secret | SecureVault-Core/s
 AuditAnchorTest | mx.uv.fei.securevault.core.audit | class AuditAnchorTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditAnchorTest.java
   api: void readLatestHash_MissingFile_ReturnsEmpty(); void saveLatestHash_TwoSaves_KeepsLastHash()
 AuditChainDatabaseTest | mx.uv.fei.securevault.core.audit | class AuditChainDatabaseTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditChainDatabaseTest.java
-  api: void connect(); void restore(); void append_ThreeEntries_KeepsOwnEntriesIntact(); void append_AnyEntry_StoresHashAsLatest(); void append_AccentedDetailOverLimit_KeepsOwnEntriesIntact(); void append_AnchorOneEntryBehind_AppendsEntry(); void append_AnchorNotInChain_ThrowsIllegalStateException(); void append_EmptyAnchorFile_ThrowsIllegalStateException(); void append_AnchorDeletedWithEntries_ThrowsIllegalStateException(); void findLatestRecord_EntryWithoutUser_ReadsEmptyUser(); void findLatestRecord_ReadInOtherDefaultZone_ReadsSameInstant(); void requestRejected_AnyRequest_AppendsRejectedAction(); void auditChainVerified_AlteredChain_RecordsFailure()
-  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.protocol.ErrorCategory, mx.uv.fei.securevault.core.protocol.TestProxySigner
+  api: void connect(); void restore(); void append_ThreeEntries_KeepsOwnEntriesIntact(); void append_AnyEntry_StoresHashAsLatest(); void append_AccentedDetailOverLimit_KeepsOwnEntriesIntact(); void append_AnchorOneEntryBehind_AppendsEntry(); void append_AnchorNotInChain_ThrowsIllegalStateException(); void append_EmptyAnchorFile_ThrowsIllegalStateException(); void append_AnchorDeletedWithEntries_ThrowsIllegalStateException(); void findLatestRecord_EntryWithoutUser_ReadsEmptyUser(); void findLatestRecord_ReadInOtherDefaultZone_ReadsSameInstant(); void requestRejected_AnyRequest_AppendsRejectedAction(); void auditChainVerified_AlteredChain_RecordsFailure(); void requestRejected_AnchorNotInChain_ThrowsAuditFailureException(); void inspect_AnchorAtLatestEntry_ReturnsIntact(); void inspect_AnchorNotInChain_ReturnsEntriesMissingAtEnd()
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.protocol.AuditFailureException, mx.uv.fei.securevault.core.protocol.ErrorCategory, mx.uv.fei.securevault.core.protocol.TestProxySigner
   seguridad/red: System.getenv
+AuditChainInspectorTest | mx.uv.fei.securevault.core.audit | class AuditChainInspectorTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditChainInspectorTest.java
+  api: void inspect_UnreachableDatabase_ThrowsAuditFailureException()
+  usa: mx.uv.fei.securevault.core.config.TestAppConfigBuilder, mx.uv.fei.securevault.core.protocol.AuditFailureException
 AuditChainVerifierTest | mx.uv.fei.securevault.core.audit | class AuditChainVerifierTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditChainVerifierTest.java
   api: void verify_IntactChainWithAnchor_ReturnsIntact(); void verify_AlteredDetail_ReportsAlteredEntryId(); void verify_MiddleEntryDeleted_ReportsNextEntryId(); void verify_FirstEntryDeleted_ReportsNewFirstEntryId(); void verify_LastEntryDeleted_ReportsEntriesMissingAtEnd(); void verify_TableEmptiedWithAnchor_ReportsEntriesMissingAtEnd(); void verify_AnchorOneEntryBehind_ReportsAnchorBehind(); void verifyFrom_SuffixOfChain_ReturnsIntact(); void verify_RecordsWithoutAnchor_ReportsAnchorMissing(); void verify_EmptyTableWithoutAnchor_ReturnsIntact()
 AuditEntryEncoderTest | mx.uv.fei.securevault.core.audit | class AuditEntryEncoderTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditEntryEncoderTest.java
@@ -148,6 +160,8 @@ AuditEntryHasherTest | mx.uv.fei.securevault.core.audit | class AuditEntryHasher
   seguridad/red: SecretKeySpec
 AuditLogEntryTest | mx.uv.fei.securevault.core.audit | class AuditLogEntryTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditLogEntryTest.java
   api: void constructor_DetailWithLineBreaks_ReplacesThemWithSpaces(); void constructor_LongDetail_TruncatesToMaximum(); void constructor_LongUser_TruncatesToMaximum(); void constructor_LongSourceIp_TruncatesToMaximum(); void constructor_LongEmojiDetail_KeepsWholeCodePoints(); void constructor_NanosecondTimestamp_TruncatesToMilliseconds(); void constructor_DeniedResult_StoresDatabaseValue()
+AuditVerificationTest | mx.uv.fei.securevault.core.audit | class AuditVerificationTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditVerificationTest.java
+  api: void isConsistent_Intact_ReturnsTrue(); void isConsistent_AnchorBehind_ReturnsTrue(); void isConsistent_EntryAltered_ReturnsFalse(); void isConsistent_EntriesMissingAtEnd_ReturnsFalse(); void isConsistent_AnchorMissing_ReturnsFalse()
 TestAuditEntries | mx.uv.fei.securevault.core.audit | class TestAuditEntries | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/TestAuditEntries.java
   api: static SecretKey key(); static AuditLogEntry entryWithDetail(String detail); static List<AuditLogRecord> chainOf(int size)
   usa: mx.uv.fei.securevault.core.protocol.TestProxySigner
@@ -157,7 +171,7 @@ AppConfigLoaderTest | mx.uv.fei.securevault.core.config | class AppConfigLoaderT
 AppConfigTest | mx.uv.fei.securevault.core.config | class AppConfigTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/config/AppConfigTest.java
   api: void clearSecrets_StoredPasswords_ZeroesDatabasePassword(); void clearSecrets_StoredPasswords_ZeroesKeystorePassword(); void wipeKeystorePassword_StoredPasswords_KeepsDatabasePassword()
 TestAppConfigBuilder | mx.uv.fei.securevault.core.config | class TestAppConfigBuilder | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/config/TestAppConfigBuilder.java
-  api: TestAppConfigBuilder withKeystore(Path path, String password); TestAppConfigBuilder withThreadCount(int count); TestAppConfigBuilder withRequestTimeoutMillis(int millis); TestAppConfigBuilder withConnectionLifetimeMillis(int millis); AppConfig build()
+  api: TestAppConfigBuilder withKeystore(Path path, String password); TestAppConfigBuilder withThreadCount(int count); TestAppConfigBuilder withRequestTimeoutMillis(int millis); TestAppConfigBuilder withConnectionLifetimeMillis(int millis); TestAppConfigBuilder withDatabaseUrl(String url); AppConfig build()
   usa: mx.uv.fei.securevault.core.protocol.TestProxySigner, mx.uv.fei.securevault.core.security.Secret
 DatabaseConnectionFactoryTest | mx.uv.fei.securevault.core.data | class DatabaseConnectionFactoryTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/data/DatabaseConnectionFactoryTest.java
   api: static void loadConfig(); static void clearSecrets(); void open_ValidCredentials_ReadsThreeRoles(); void open_ValidCredentials_UsesTlsSession()
@@ -167,11 +181,11 @@ AccessKeyIdTest | mx.uv.fei.securevault.core.domain | class AccessKeyIdTest | Se
   api: void of_ValidValue_KeepsValue(); void of_ShortValue_ThrowsIllegalArgumentException(); void of_ValueWithSpace_ThrowsIllegalArgumentException(); void of_ValueWithNewline_ThrowsIllegalArgumentException(); void of_NullValue_ThrowsIllegalArgumentException(); void equals_SameValue_ReturnsTrue()
 CoreServerLimitsTest | mx.uv.fei.securevault.core.network | class CoreServerLimitsTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/network/CoreServerLimitsTest.java
   api: static void generateKeystore(); void stopServer(); void serve_IdleClient_ClosesConnection(); void serve_SlowClient_ClosesConnectionAtRequestDeadline(); void serve_ConnectionLifetimeReached_ClosesConnection(); void serve_WorkersAndQueueFull_RejectsExtraConnection(); void stop_ClientConnected_RefusesNewConnections()
-  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.TestAppConfigBuilder
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.TestAppConfigBuilder, mx.uv.fei.securevault.core.protocol.RecordingAuditTrail
   seguridad/red: SSLSocket, Socket
 CoreServerTest | mx.uv.fei.securevault.core.network | class CoreServerTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/network/CoreServerTest.java
-  api: static void startServer(); static void stopServer(); void serve_PingRequest_RespondsPong(); void serve_UnsignedPing_RespondsIntegrityCode(); void serve_UnsignedPing_ClosesConnection(); void serve_OversizedLine_RespondsError(); void serve_TlsClient_NegotiatesModernProtocol()
-  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.TestAppConfigBuilder, mx.uv.fei.securevault.core.protocol.ErrorCategory, mx.uv.fei.securevault.core.protocol.PingHandler, mx.uv.fei.securevault.core.protocol.ResponseFactory, mx.uv.fei.securevault.core.protocol.TestProxySigner
+  api: static void startServer(); static void stopServer(); void serve_PingRequest_RespondsPong(); void serve_UnsignedPing_RecordsClientIpWithoutPort(); void serve_UnsignedPing_RespondsIntegrityCode(); void serve_UnsignedPing_ClosesConnection(); void serve_OversizedLine_RespondsError(); void serve_TlsClient_NegotiatesModernProtocol()
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.TestAppConfigBuilder, mx.uv.fei.securevault.core.protocol.ErrorCategory, mx.uv.fei.securevault.core.protocol.PingHandler, mx.uv.fei.securevault.core.protocol.RecordingAuditTrail, mx.uv.fei.securevault.core.protocol.ResponseFactory, mx.uv.fei.securevault.core.protocol.TestProxySigner
   seguridad/red: SSLSocket
 LineReaderTest | mx.uv.fei.securevault.core.network | class LineReaderTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/network/LineReaderTest.java
   api: void readLine_SingleLine_ReturnsContent(); void readLine_CrLfEnding_RemovesCarriageReturn(); void readLine_LastLineWithoutLineFeed_ThrowsInvalidFrameException(); void readLine_InvalidUtf8_ThrowsInvalidFrameException(); void readLine_SecondCall_ReturnsSecondLine(); void readLine_EmptyStream_ReturnsEmpty(); void readLine_Utf8Content_DecodesAccents(); void readLine_LineOverLimit_ThrowsInvalidFrameException()
@@ -189,6 +203,8 @@ ActionTest | mx.uv.fei.securevault.core.protocol | class ActionTest | SecureVaul
   api: void fromProtocolValue_KnownValue_ReturnsAction(); void fromProtocolValue_UnknownValue_ReturnsEmpty(); void fromProtocolValue_DifferentCase_ReturnsEmpty()
 EnvelopeParserTest | mx.uv.fei.securevault.core.protocol | class EnvelopeParserTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/EnvelopeParserTest.java
   api: void parse_SignedLine_ReadsBody(); void parse_SignedLine_ReadsKeyId(); void parse_NotJson_RejectsAsIntegrity(); void parse_JsonArray_ThrowsRequestRejectedException(); void parse_MissingSignature_ThrowsRequestRejectedException(); void parse_TimestampAsText_ThrowsRequestRejectedException(); void parse_FractionalTimestamp_ThrowsRequestRejectedException(); void parse_BodyAsObject_ThrowsRequestRejectedException()
+FailingAuditTrail | mx.uv.fei.securevault.core.protocol | sin tipo público | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/FailingAuditTrail.java
+  api: void requestRejected(String sourceIp, ErrorCategory category, String traceId)
 MutableClock | mx.uv.fei.securevault.core.protocol | class MutableClock | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/MutableClock.java
   api: MutableClock(Instant instant); void setInstant(Instant newInstant); ZoneId getZone(); Clock withZone(ZoneId zone); Instant instant()
 PingHandlerTest | mx.uv.fei.securevault.core.protocol | class PingHandlerTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/PingHandlerTest.java
@@ -196,12 +212,14 @@ PingHandlerTest | mx.uv.fei.securevault.core.protocol | class PingHandlerTest | 
 ProxyAuthenticatorTest | mx.uv.fei.securevault.core.protocol | class ProxyAuthenticatorTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/ProxyAuthenticatorTest.java
   api: void authenticate_SignedEnvelope_Accepts(); void authenticate_OneBitFlippedInSignature_ThrowsRequestRejectedException(); void authenticate_AlteredBody_ThrowsRequestRejectedException(); void authenticate_AlteredTimestamp_ThrowsRequestRejectedException(); void authenticate_UnknownKeyId_ThrowsRequestRejectedException(); void authenticate_SignatureNotBase64_ThrowsRequestRejectedException()
   usa: mx.uv.fei.securevault.core.domain.AccessKeyId, mx.uv.fei.securevault.core.security.MessageAuthenticator
+RecordingAuditTrail | mx.uv.fei.securevault.core.protocol | class RecordingAuditTrail | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/RecordingAuditTrail.java
+  api: void requestRejected(String sourceIp, ErrorCategory category, String traceId); List<ErrorCategory> getCategories(); List<String> getSourceIps()
 ReplayGuardTest | mx.uv.fei.securevault.core.protocol | class ReplayGuardTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/ReplayGuardTest.java
   api: void createGuard(); void check_FreshEnvelope_Accepts(); void check_TimestampAtPastEdge_Accepts(); void check_TimestampAtFutureEdge_Accepts(); void check_OldTimestamp_RejectsAsIntegrity(); void check_FutureTimestamp_RejectsAsIntegrity(); void check_RepeatedNonce_RejectsAsIntegrity(); void check_ReplayAtLastSecondOfWindow_RejectsAsIntegrity(); void check_ClockMovedBackWithinSkew_StillRejectsReplay(); void check_ClockMovedBackBeyondSkew_RejectsAsInternal(); void check_DifferentNonce_Accepts(); void check_EmptyNonce_RejectsAsIntegrity(); void check_NonceShorterThanMinimum_RejectsAsIntegrity(); void check_NonceAtMaximumLength_Accepts(); void check_NonceLongerThanMaximum_RejectsAsIntegrity(); void check_NonceWithNewline_RejectsAsIntegrity(); void check_RememberedNoncesAtCap_RejectsAsInternal(); void check_ExpiredNoncesForgotten_AcceptsNewNonce(); void check_SameNonceFromManyThreads_AcceptsOncePerRound()
 RequestDispatcherTest | mx.uv.fei.securevault.core.protocol | class RequestDispatcherTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/RequestDispatcherTest.java
   api: void dispatch_RegisteredAction_ReturnsHandlerPayload(); void constructor_ActionWithoutHandler_ThrowsIllegalArgumentException(); void dispatch_HandlerRemovedAfterConstruction_StillDispatches()
 RequestHandlerTest | mx.uv.fei.securevault.core.protocol | class RequestHandlerTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/RequestHandlerTest.java
-  api: void createHandler(); void handle_SignedPing_ReturnsOkStatus(); void handle_SignedPing_ReturnsPongMessage(); void handle_SignedPing_KeepsConnection(); void handle_UnsignedPing_ReturnsIntegrityCode(); void handle_UnsignedPing_ClosesConnection(); void handle_UnsignedPing_ReturnsTraceId(); void handle_UnsignedPing_HidesCause(); void handle_SignedUnknownAction_ReturnsInvalidInputCode(); void handle_SignedUnknownAction_KeepsConnection(); void handle_ReplayedLine_ReturnsIntegrityCode(); void handle_ReplayedLine_ClosesConnection(); void handle_ForgedSignatureBeforeValidRequest_DoesNotSpendNonce(); void handle_NonceCapReached_ReturnsInternalCode(); void handle_NonceCapReached_KeepsConnection(); void rejectInvalidFrame_AnyDetail_ClosesConnection()
+  api: void createHandler(); void handle_SignedPing_ReturnsOkStatus(); void handle_SignedPing_ReturnsPongMessage(); void handle_SignedPing_KeepsConnection(); void handle_UnsignedPing_ReturnsIntegrityCode(); void handle_UnsignedPing_ClosesConnection(); void handle_UnsignedPing_ReturnsTraceId(); void handle_UnsignedPing_HidesCause(); void handle_SignedUnknownAction_ReturnsInvalidInputCode(); void handle_SignedUnknownAction_KeepsConnection(); void handle_ReplayedLine_ReturnsIntegrityCode(); void handle_ReplayedLine_ClosesConnection(); void handle_ForgedSignatureBeforeValidRequest_DoesNotSpendNonce(); void handle_NonceCapReached_ReturnsInternalCode(); void handle_NonceCapReached_KeepsConnection(); void rejectInvalidFrame_AnyDetail_ClosesConnection(); void handle_SignedPing_RecordsNothing(); void handle_UnsignedPing_RecordsIntegrityRejection(); void handle_UnsignedPing_RecordsSourceIp(); void handle_SignedUnknownAction_RecordsInvalidInputRejection(); void handle_ReplayedLine_RecordsOnlyTheReplay(); void handle_AuditUnavailable_ReturnsInternalCode(); void handle_AuditUnavailable_ClosesConnection(); void handle_AuditUnavailable_KeepsTraceId(); void rejectInvalidFrame_AnyDetail_RecordsInvalidInputRejection(); void rejectInvalidFrame_AuditUnavailable_ReturnsInternalCode()
   usa: mx.uv.fei.securevault.core.config.TestAppConfigBuilder, mx.uv.fei.securevault.core.security.MessageAuthenticator
 ResponseFactoryTest | mx.uv.fei.securevault.core.protocol | class ResponseFactoryTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/protocol/ResponseFactoryTest.java
   api: void success_PayloadWithReservedField_KeepsOkStatus(); void success_AnyPayload_NestsPayloadUnderData(); void error_IntegrityCategory_ReturnsIntegrityCode()
