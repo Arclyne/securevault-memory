@@ -65,4 +65,4 @@ La traducción vive solo en la capa de datos (las constantes `SQL_` usan el nomb
 - Oracle, Java Code Conventions, "Naming Conventions": https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html
 
 ## Contra el Core actual (sin cambiar nada)
-Ya cumplen: `AppConfig`, `AppConfigLoader`, `CoreServer`, `LineReader`, `TlsServerSocketFactory`, `FrameTooLargeException`. Pendientes: `DatabaseConnection` es una fábrica de conexiones, no una conexión; `Action` y `ResponseStatus` usan `name()` como valor de protocolo. Todavía no hay clases de negocio (órdenes, usuarios): la propuesta aplica desde la subfase 3.
+Ya cumplen: `AppConfig`, `AppConfigLoader`, `CoreServer`, `LineReader`, `TlsServerSocketFactory`, `InvalidFrameException`. Pendientes: `DatabaseConnection` es una fábrica de conexiones, no una conexión; `Action` y `ResponseStatus` usan `name()` como valor de protocolo. Todavía no hay clases de negocio (órdenes, usuarios): la propuesta aplica desde la subfase 3.

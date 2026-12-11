@@ -67,3 +67,4 @@ Prohibido `System.out.println`; se usa el Logger con niveles INFO, WARN y ERROR 
 - **Logger**: SLF4J 2.0.16 con `slf4j-simple` (los niveles INFO, WARN y ERROR del PDF). Claude eligió (sin aprobar).
 - **Inyección de dependencias**: el contenedor `etiquette` no existe en este proyecto; se inyecta por constructor a mano. Claude eligió (sin aprobar).
 - Mensajes al usuario en español (D-008a). Mensajes de log y de excepciones en inglés y en constantes (D-017a).
+- Excepciones propias solo si llevan un dato extra o se atrapan aparte; si no, la estándar de Java (D-018a).
