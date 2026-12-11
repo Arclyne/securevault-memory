@@ -19,6 +19,7 @@ Exigido: tablas `usuarios`, `roles`, `ordenes`, `tokens_revocados`, `bitacora_se
 - `securevault_app`: sin DELETE en ninguna tabla; bitácora solo SELECT e INSERT (E-29); UPDATE por columna en `usuarios` y `ordenes`, así no puede cambiar roles ni datos firmados. Es más estricto que E-28. Probado: UPDATE/DELETE en bitácora, UPDATE de `rol_id` y de `monto_cifrado`, INSERT en `usuarios`, DROP: todos rechazados.
 - La contraseña de `securevault_app` la genera MySQL (`IDENTIFIED BY RANDOM PASSWORD`, MySQL ≥ 8.0.18) y va a `SV_DB_PASSWORD`; no está en el repo.
 - MySQL escucha solo en `127.0.0.1` (`bind-address`).
+- La cuenta es `'securevault_app'@'127.0.0.1'` con `REQUIRE SSL`, porque la Mac de Angel usa MySQL 8.4.13 de Homebrew con `skip_name_resolve = ON` y `require_secure_transport = ON`: una cuenta `@'localhost'` no entra por TCP. URL del Core: `jdbc:mysql://127.0.0.1:3306/securevault?sslMode=REQUIRED`. Probado con Connector/J 8.0.33 (TLSv1.3); sin SSL y por socket se rechaza.
 
 ## Sin resolver
 - Sin triggers que bloqueen UPDATE en la bitácora para root: la prueba E-36 necesita poder alterarla a mano y que el Auditor lo detecte.
