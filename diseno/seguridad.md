@@ -22,6 +22,7 @@ Una fila por control exigido. `estado`: falta / hecho / probado. Se actualiza al
 | Primitivas de dominio inmutables | E-23 | Core | falta |
 | Cifrado de campos sensibles en reposo | E-25 | Core | falta |
 | Bitácora encadenada con SHA-256 y auditor | E-07, E-26, E-36 | Core, Cliente auditor | falta |
+| Errores al cliente por categoría con folio; causa solo en el log (D-016a) | OWASP A09 (no es E-NN) | Core | falta |
 | PreparedStatement + usuario de menor privilegio | E-12, E-28, E-29 | Core, script SQL | usuario de menor privilegio probado; PreparedStatement falta (Core) |
 
 ## Matriz de vulnerabilidades (E-33)
