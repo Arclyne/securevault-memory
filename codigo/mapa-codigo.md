@@ -6,20 +6,22 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 774e2255a9d6 modulos=4 java=478 tablas=7 grants=9
+huella: 54c8724ea187 modulos=4 java=501 tablas=7 grants=9
 
 # modulos
-SecureVault-Cliente 27 archivos
-SecureVault-Consola 101 archivos
+SecureVault-Cliente 49 archivos
+SecureVault-Consola 102 archivos
 SecureVault-Core 362 archivos
 sql 4 archivos
 
 # paquetes
+SecureVault-Cliente:mx.uv.fei.securevault.channel
 SecureVault-Cliente:mx.uv.fei.securevault.client
 SecureVault-Cliente:mx.uv.fei.securevault.client.controller
 SecureVault-Cliente:mx.uv.fei.securevault.client.crypto
 SecureVault-Cliente:mx.uv.fei.securevault.client.domain
 SecureVault-Cliente:mx.uv.fei.securevault.client.navigation
+SecureVault-Cliente:mx.uv.fei.securevault.client.network
 SecureVault-Cliente:mx.uv.fei.securevault.client.session
 SecureVault-Consola:mx.uv.fei.securevault.channel
 SecureVault-Consola:mx.uv.fei.securevault.proxy
@@ -45,6 +47,41 @@ SecureVault-Core:mx.uv.fei.securevault.core.user
 
 # clases
 ## SecureVault-Cliente
+AesGcmCipher | mx.uv.fei.securevault.channel | class AesGcmCipher | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/AesGcmCipher.java
+  api: AesGcmCipher(SecureRandom random); SecretKey newKey(); SealedData encrypt(SecretKey key, byte[] plaintext, byte[] aad); byte[] decrypt(SecretKey key, SealedData sealed, byte[] aad)
+  seguridad/red: Cipher, GCMParameterSpec, SecureRandom
+ChannelAlgorithms | mx.uv.fei.securevault.channel | class ChannelAlgorithms | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/ChannelAlgorithms.java
+  api: static byte[] requestAad(); static byte[] responseAad()
+ChannelException | mx.uv.fei.securevault.channel | class ChannelException | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/ChannelException.java
+  api: ChannelException(String message); ChannelException(String message, Throwable cause)
+ChannelMessage | mx.uv.fei.securevault.channel | class ChannelMessage | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/ChannelMessage.java
+  api: ChannelMessage(long timestamp, String nonce, String body); long getTimestamp(); String getNonce(); String getBody()
+FrameCodec | mx.uv.fei.securevault.channel | class FrameCodec | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/FrameCodec.java
+  api: String encodeRequest(RequestFrame frame); RequestFrame decodeRequest(String line); String encodeResponse(SealedData sealed); SealedData decodeResponse(String line)
+JsonFields | mx.uv.fei.securevault.channel | sin tipo público | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/JsonFields.java
+KeyWrapper | mx.uv.fei.securevault.channel | class KeyWrapper | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/KeyWrapper.java
+  api: static byte[] wrap(SecretKey messageKey, PublicKey proxyKey); static SecretKey unwrap(byte[] wrappedKey, PrivateKey proxyKey)
+  seguridad/red: Cipher
+MessageCodec | mx.uv.fei.securevault.channel | class MessageCodec | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/MessageCodec.java
+  api: byte[] encode(ChannelMessage message); ChannelMessage decode(byte[] plaintext)
+OpenedRequest | mx.uv.fei.securevault.channel | class OpenedRequest | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/OpenedRequest.java
+  api: OpenedRequest(ChannelMessage message, SecretKey messageKey); ChannelMessage getMessage(); SecretKey getMessageKey()
+RequestFrame | mx.uv.fei.securevault.channel | class RequestFrame | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/RequestFrame.java
+  api: RequestFrame(byte[] wrappedKey, SealedData sealedData); byte[] getWrappedKey(); SealedData getSealedData()
+RequestOpener | mx.uv.fei.securevault.channel | class RequestOpener | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/RequestOpener.java
+  api: RequestOpener(PrivateKey proxyKey, AesGcmCipher cipher); OpenedRequest open(String line)
+RequestSealer | mx.uv.fei.securevault.channel | class RequestSealer | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/RequestSealer.java
+  api: RequestSealer(PublicKey proxyKey, AesGcmCipher cipher, Clock clock); SealedRequest seal(String body)
+ResponseOpener | mx.uv.fei.securevault.channel | class ResponseOpener | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/ResponseOpener.java
+  api: ResponseOpener(AesGcmCipher cipher); String open(String line, SecretKey messageKey)
+ResponseSealer | mx.uv.fei.securevault.channel | class ResponseSealer | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/ResponseSealer.java
+  api: ResponseSealer(AesGcmCipher cipher); String seal(String responseBody, SecretKey messageKey)
+SealedData | mx.uv.fei.securevault.channel | class SealedData | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/SealedData.java
+  api: SealedData(byte[] iv, byte[] ciphertext); byte[] getIv(); byte[] getCiphertext()
+SealedRequest | mx.uv.fei.securevault.channel | class SealedRequest | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/SealedRequest.java
+  api: SealedRequest(String line, SecretKey messageKey); String getLine(); SecretKey getMessageKey()
+Secrets | mx.uv.fei.securevault.channel | sin tipo público | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/Secrets.java
+Utf8 | mx.uv.fei.securevault.channel | sin tipo público | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/channel/Utf8.java
 ClientApplication | mx.uv.fei.securevault.client | class ClientApplication | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/ClientApplication.java
   api: void start(Stage primaryStage); static void main(String[] args)
   usa: mx.uv.fei.securevault.client.navigation.ViewNavigator
@@ -73,6 +110,7 @@ Sha256Hasher | mx.uv.fei.securevault.client.crypto | class Sha256Hasher | Secure
   seguridad/red: MessageDigest
 UserKeyStore | mx.uv.fei.securevault.client.crypto | class UserKeyStore | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/crypto/UserKeyStore.java
   api: static PrivateKey loadPrivateKey(String username, char[] password); static PublicKey loadPublicKey(String username, char[] password)
+  usa: mx.uv.fei.securevault.client.domain.Username
   seguridad/red: KeyStore
 Amount | mx.uv.fei.securevault.client.domain | class Amount | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/domain/Amount.java
   api: Amount(String rawValue); BigDecimal getValue()
@@ -93,10 +131,19 @@ View | mx.uv.fei.securevault.client.navigation | enum View | SecureVault-Cliente
 ViewNavigator | mx.uv.fei.securevault.client.navigation | class ViewNavigator | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/navigation/ViewNavigator.java
   api: ViewNavigator(Stage stage); void showLogin(); void startSession(UserSession session); void showHome()
   usa: mx.uv.fei.securevault.client.domain.Role, mx.uv.fei.securevault.client.session.UserSession
+ProxyCertificateLoader | mx.uv.fei.securevault.client.network | class ProxyCertificateLoader | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/network/ProxyCertificateLoader.java
+  api: static PublicKey load()
+ProxyClient | mx.uv.fei.securevault.client.network | class ProxyClient | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/network/ProxyClient.java
+  api: ProxyClient(String host, int port, PublicKey proxyPublicKey); String send(String jsonRequest)
+  usa: mx.uv.fei.securevault.channel.AesGcmCipher, mx.uv.fei.securevault.channel.ChannelException, mx.uv.fei.securevault.channel.RequestSealer, mx.uv.fei.securevault.channel.ResponseOpener, mx.uv.fei.securevault.channel.SealedRequest
+  seguridad/red: SecureRandom, Socket
+ProxyClientFactory | mx.uv.fei.securevault.client.network | class ProxyClientFactory | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/network/ProxyClientFactory.java
+  api: static ProxyClient create()
 UserSession | mx.uv.fei.securevault.client.session | class UserSession | SecureVault-Cliente/src/main/java/mx/uv/fei/securevault/client/session/UserSession.java
   api: UserSession(String username, Role role); String getUsername(); Role getRole(); String getSummary()
   usa: mx.uv.fei.securevault.client.domain.Role
 PasswordTest | mx.uv.fei.securevault.client.domain | sin tipo público | SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/client/domain/PasswordTest.java
+ProxyCertificateLoaderTest | mx.uv.fei.securevault.client.network | sin tipo público | SecureVault-Cliente/src/test/java/mx/uv/fei/securevault/client/network/ProxyCertificateLoaderTest.java
 ## SecureVault-Consola
 AesGcmCipher | mx.uv.fei.securevault.channel | class AesGcmCipher | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/channel/AesGcmCipher.java
   api: AesGcmCipher(SecureRandom random); SecretKey newKey(); SealedData encrypt(SecretKey key, byte[] plaintext, byte[] aad); byte[] decrypt(SecretKey key, SealedData sealed, byte[] aad)
@@ -133,13 +180,6 @@ SealedRequest | mx.uv.fei.securevault.channel | class SealedRequest | SecureVaul
   api: SealedRequest(String line, SecretKey messageKey); String getLine(); SecretKey getMessageKey()
 Secrets | mx.uv.fei.securevault.channel | sin tipo público | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/channel/Secrets.java
 Utf8 | mx.uv.fei.securevault.channel | sin tipo público | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/channel/Utf8.java
-Main | mx.uv.fei.securevault.proxy | class Main | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/Main.java
-  api: static void main(String[] args)
-  usa: mx.uv.fei.securevault.proxy.config.ConfigException, mx.uv.fei.securevault.proxy.config.ProxyConfig, mx.uv.fei.securevault.proxy.config.ProxyConfigLoader, mx.uv.fei.securevault.proxy.listener.ClientListener
-ProxyAssembler | mx.uv.fei.securevault.proxy | class ProxyAssembler | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/ProxyAssembler.java
-  api: static ClientListener assemble(ProxyConfig config, Clock clock)
-  usa: mx.uv.fei.securevault.channel.AesGcmCipher, mx.uv.fei.securevault.channel.RequestOpener, mx.uv.fei.securevault.channel.ResponseSealer, mx.uv.fei.securevault.proxy.config.ClientChannelConfig, mx.uv.fei.securevault.proxy.config.ProxyConfig, mx.uv.fei.securevault.proxy.forwarding.CoreForwarderFactory, mx.uv.fei.securevault.proxy.intake.CryptoPolicy, mx.uv.fei.securevault.proxy.intake.FreshnessGuard, mx.uv.fei.securevault.proxy.intake.ProxyKeyLoader, mx.uv.fei.securevault.proxy.listener.ClientListener, mx.uv.fei.securevault.proxy.pipeline.ClientRequestPipeline, mx.uv.fei.securevault.proxy.pipeline.ErrorReplyFactory
-  seguridad/red: SecureRandom
 ClientChannelConfig | mx.uv.fei.securevault.proxy.config | class ClientChannelConfig | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/config/ClientChannelConfig.java
   api: ClientChannelConfig(String keystorePath, String keyAlias, Secret keystorePassword, int maxClockSkewSeconds, int nonceCapacity); String getKeystorePath(); String getKeyAlias(); Secret getKeystorePassword(); int getMaxClockSkewSeconds(); int getNonceCapacity()
   usa: mx.uv.fei.securevault.proxy.security.Secret
@@ -231,6 +271,9 @@ ListenerRejection | mx.uv.fei.securevault.proxy.listener | enum ListenerRejectio
 RequestRateLimiter | mx.uv.fei.securevault.proxy.listener | class RequestRateLimiter | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/listener/RequestRateLimiter.java
   api: RequestRateLimiter(Clock clock, int requestsPerSecond, int burst); synchronized boolean tryAcquire(String clientIp); synchronized int trackedClients()
 TokenBucket | mx.uv.fei.securevault.proxy.listener | sin tipo público | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/listener/TokenBucket.java
+Main | mx.uv.fei.securevault.proxy | class Main | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/Main.java
+  api: static void main(String[] args)
+  usa: mx.uv.fei.securevault.proxy.config.ConfigException, mx.uv.fei.securevault.proxy.config.ProxyConfig, mx.uv.fei.securevault.proxy.config.ProxyConfigLoader, mx.uv.fei.securevault.proxy.listener.ClientListener
 ClientRequestPipeline | mx.uv.fei.securevault.proxy.pipeline | class ClientRequestPipeline | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/pipeline/ClientRequestPipeline.java
   api: ClientRequestPipeline(RequestOpener opener, FreshnessGuard freshnessGuard, CoreClient coreClient, ResponseSealer sealer, ErrorReplyFactory errors); HandlerReply handle(String line, String clientIp); String reject(ListenerRejection rejection)
   usa: mx.uv.fei.securevault.channel.ChannelException, mx.uv.fei.securevault.channel.ChannelMessage, mx.uv.fei.securevault.channel.OpenedRequest, mx.uv.fei.securevault.channel.RequestOpener, mx.uv.fei.securevault.channel.ResponseSealer, mx.uv.fei.securevault.proxy.forwarding.CoreClient, mx.uv.fei.securevault.proxy.forwarding.EnvelopeTooLargeException, mx.uv.fei.securevault.proxy.intake.FreshnessGuard, mx.uv.fei.securevault.proxy.intake.FreshnessVerdict, mx.uv.fei.securevault.proxy.listener.ClientRequestHandler, mx.uv.fei.securevault.proxy.listener.HandlerReply, mx.uv.fei.securevault.proxy.listener.ListenerRejection
@@ -238,6 +281,10 @@ ErrorCategory | mx.uv.fei.securevault.proxy.pipeline | enum ErrorCategory | Secu
   api: int getCode()
 ErrorReplyFactory | mx.uv.fei.securevault.proxy.pipeline | class ErrorReplyFactory | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/pipeline/ErrorReplyFactory.java
   api: ErrorReplyFactory(Supplier<String> traceIds); String error(ErrorCategory category)
+ProxyAssembler | mx.uv.fei.securevault.proxy | class ProxyAssembler | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/ProxyAssembler.java
+  api: static ClientListener assemble(ProxyConfig config, Clock clock)
+  usa: mx.uv.fei.securevault.channel.AesGcmCipher, mx.uv.fei.securevault.channel.RequestOpener, mx.uv.fei.securevault.channel.ResponseSealer, mx.uv.fei.securevault.proxy.config.ClientChannelConfig, mx.uv.fei.securevault.proxy.config.ProxyConfig, mx.uv.fei.securevault.proxy.forwarding.CoreForwarderFactory, mx.uv.fei.securevault.proxy.intake.CryptoPolicy, mx.uv.fei.securevault.proxy.intake.FreshnessGuard, mx.uv.fei.securevault.proxy.intake.ProxyKeyLoader, mx.uv.fei.securevault.proxy.listener.ClientListener, mx.uv.fei.securevault.proxy.pipeline.ClientRequestPipeline, mx.uv.fei.securevault.proxy.pipeline.ErrorReplyFactory
+  seguridad/red: SecureRandom
 MessageSigner | mx.uv.fei.securevault.proxy.security | class MessageSigner | SecureVault-Consola/src/main/java/mx/uv/fei/securevault/proxy/security/MessageSigner.java
   api: MessageSigner(SecretKey key); byte[] sign(String content)
   seguridad/red: Mac
@@ -254,13 +301,6 @@ ResponseOpenerTest | mx.uv.fei.securevault.channel | sin tipo público | SecureV
 ResponseSealerTest | mx.uv.fei.securevault.channel | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/channel/ResponseSealerTest.java
 TestChannel | mx.uv.fei.securevault.channel | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/channel/TestChannel.java
   seguridad/red: KeyPairGenerator, SecureRandom
-ProxyEndToEndTest | mx.uv.fei.securevault.proxy | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/ProxyEndToEndTest.java
-  usa: mx.uv.fei.securevault.channel.AesGcmCipher, mx.uv.fei.securevault.channel.ChannelException, mx.uv.fei.securevault.channel.RequestSealer, mx.uv.fei.securevault.channel.ResponseOpener, mx.uv.fei.securevault.channel.SealedRequest, mx.uv.fei.securevault.proxy.config.ClientChannelConfig, mx.uv.fei.securevault.proxy.config.ProxyConfig, mx.uv.fei.securevault.proxy.listener.ClientListener, mx.uv.fei.securevault.proxy.listener.ListenerConfig, mx.uv.fei.securevault.proxy.security.MessageSigner, mx.uv.fei.securevault.proxy.security.Secret, mx.uv.fei.securevault.proxy.testing.MutableClock, mx.uv.fei.securevault.proxy.testing.TestKeystore
-  seguridad/red: SecretKeySpec, SecureRandom, Socket
-VerifyingCore | mx.uv.fei.securevault.proxy | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/VerifyingCore.java
-  api: void close()
-  usa: mx.uv.fei.securevault.proxy.forwarding.SignedEnvelopeFactory, mx.uv.fei.securevault.proxy.security.MessageSigner, mx.uv.fei.securevault.proxy.testing.TestKeystore
-  seguridad/red: KeyStore, MessageDigest, SSLSocket
 ProxyConfigLoaderTest | mx.uv.fei.securevault.proxy.config | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/config/ProxyConfigLoaderTest.java
 CoreForwarderFactoryTest | mx.uv.fei.securevault.proxy.forwarding | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/forwarding/CoreForwarderFactoryTest.java
   usa: mx.uv.fei.securevault.proxy.config.ClientChannelConfig, mx.uv.fei.securevault.proxy.config.ProxyConfig, mx.uv.fei.securevault.proxy.listener.ListenerConfig, mx.uv.fei.securevault.proxy.security.Secret, mx.uv.fei.securevault.proxy.testing.TestKeystore
@@ -296,6 +336,9 @@ RequestRateLimiterTest | mx.uv.fei.securevault.proxy.listener | sin tipo públic
   usa: mx.uv.fei.securevault.proxy.testing.MutableClock
 StubRequestHandler | mx.uv.fei.securevault.proxy.listener | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/listener/StubRequestHandler.java
   api: HandlerReply handle(String line, String clientIp); String reject(ListenerRejection rejection)
+LiveProxyPingTest | mx.uv.fei.securevault.proxy | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/LiveProxyPingTest.java
+  usa: mx.uv.fei.securevault.channel.AesGcmCipher, mx.uv.fei.securevault.channel.ChannelException, mx.uv.fei.securevault.channel.RequestSealer, mx.uv.fei.securevault.channel.ResponseOpener, mx.uv.fei.securevault.channel.SealedRequest
+  seguridad/red: SecureRandom, Socket, System.getenv
 ClientRequestPipelineTest | mx.uv.fei.securevault.proxy.pipeline | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/pipeline/ClientRequestPipelineTest.java
   usa: mx.uv.fei.securevault.channel.AesGcmCipher, mx.uv.fei.securevault.channel.ChannelAlgorithms, mx.uv.fei.securevault.channel.ChannelException, mx.uv.fei.securevault.channel.RequestOpener, mx.uv.fei.securevault.channel.RequestSealer, mx.uv.fei.securevault.channel.ResponseOpener, mx.uv.fei.securevault.channel.ResponseSealer, mx.uv.fei.securevault.channel.SealedRequest, mx.uv.fei.securevault.proxy.intake.FreshnessGuard, mx.uv.fei.securevault.proxy.listener.HandlerReply, mx.uv.fei.securevault.proxy.listener.ListenerRejection, mx.uv.fei.securevault.proxy.testing.MutableClock
   seguridad/red: KeyPairGenerator, SecureRandom
@@ -303,16 +346,20 @@ ErrorReplyFactoryTest | mx.uv.fei.securevault.proxy.pipeline | sin tipo público
 StubCoreClient | mx.uv.fei.securevault.proxy.pipeline | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/pipeline/StubCoreClient.java
   api: String forward(String body, String clientIp)
   usa: mx.uv.fei.securevault.proxy.forwarding.CoreClient, mx.uv.fei.securevault.proxy.forwarding.EnvelopeTooLargeException
+ProxyEndToEndTest | mx.uv.fei.securevault.proxy | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/ProxyEndToEndTest.java
+  usa: mx.uv.fei.securevault.channel.AesGcmCipher, mx.uv.fei.securevault.channel.ChannelException, mx.uv.fei.securevault.channel.RequestSealer, mx.uv.fei.securevault.channel.ResponseOpener, mx.uv.fei.securevault.channel.SealedRequest, mx.uv.fei.securevault.proxy.config.ClientChannelConfig, mx.uv.fei.securevault.proxy.config.ProxyConfig, mx.uv.fei.securevault.proxy.listener.ClientListener, mx.uv.fei.securevault.proxy.listener.ListenerConfig, mx.uv.fei.securevault.proxy.security.MessageSigner, mx.uv.fei.securevault.proxy.security.Secret, mx.uv.fei.securevault.proxy.testing.MutableClock, mx.uv.fei.securevault.proxy.testing.TestKeystore
+  seguridad/red: SecretKeySpec, SecureRandom, Socket
 SecretTest | mx.uv.fei.securevault.proxy.security | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/security/SecretTest.java
 MutableClock | mx.uv.fei.securevault.proxy.testing | class MutableClock | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/testing/MutableClock.java
   api: MutableClock(long epochSeconds); void advanceSeconds(long seconds); void advanceMillis(long millis); ZoneId getZone(); Clock withZone(ZoneId zone); Instant instant()
 TestKeystore | mx.uv.fei.securevault.proxy.testing | class TestKeystore | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/testing/TestKeystore.java
   api: static Path generate(Path folder, String fileName); static Path generate(Path folder, String fileName, int keyBits); static Path exportTrustStore(Path keystorePath, Path trustStorePath); static KeyStore read(Path storePath)
   seguridad/red: KeyStore
+VerifyingCore | mx.uv.fei.securevault.proxy | sin tipo público | SecureVault-Consola/src/test/java/mx/uv/fei/securevault/proxy/VerifyingCore.java
+  api: void close()
+  usa: mx.uv.fei.securevault.proxy.forwarding.SignedEnvelopeFactory, mx.uv.fei.securevault.proxy.security.MessageSigner, mx.uv.fei.securevault.proxy.testing.TestKeystore
+  seguridad/red: KeyStore, MessageDigest, SSLSocket
 ## SecureVault-Core
-Main | mx.uv.fei.securevault.core | class Main | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/Main.java
-  api: static void main(String[] args)
-  usa: mx.uv.fei.securevault.core.audit.AuditChainStatus, mx.uv.fei.securevault.core.audit.AuditLogFactory, mx.uv.fei.securevault.core.audit.AuditVerification, mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.config.ConfigException, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.network.CoreServer, mx.uv.fei.securevault.core.protocol.AuditFailureException, mx.uv.fei.securevault.core.protocol.AuditServices
 AuditAction | mx.uv.fei.securevault.core.audit | enum AuditAction | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditAction.java
   api: String getDatabaseValue()
 AuditAnchor | mx.uv.fei.securevault.core.audit | class AuditAnchor | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditAnchor.java
@@ -329,6 +376,7 @@ AuditChainInspector | mx.uv.fei.securevault.core.audit | class AuditChainInspect
 AuditChainStatus | mx.uv.fei.securevault.core.audit | enum AuditChainStatus | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditChainStatus.java
 AuditChainVerifier | mx.uv.fei.securevault.core.audit | class AuditChainVerifier | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditChainVerifier.java
   api: AuditChainVerifier(AuditEntryHasher hasher); AuditVerification verify(List<AuditLogRecord> records, Optional<String> anchorHash); AuditVerification verifyFrom(String startHash, List<AuditLogRecord> records, Optional<String> anchorHash)
+AuditedTransaction | mx.uv.fei.securevault.core.audit | interface AuditedTransaction | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditedTransaction.java
 AuditEntryAppender | mx.uv.fei.securevault.core.audit | interface AuditEntryAppender | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditEntryAppender.java
 AuditEntryEncoder | mx.uv.fei.securevault.core.audit | class AuditEntryEncoder | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditEntryEncoder.java
   api: byte[] encode(AuditLogEntry entry, String previousHash)
@@ -356,7 +404,6 @@ AuditResult | mx.uv.fei.securevault.core.audit | enum AuditResult | SecureVault-
   api: String getDatabaseValue()
 AuditVerification | mx.uv.fei.securevault.core.audit | class AuditVerification | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditVerification.java
   api: static AuditVerification of(AuditChainStatus status); static AuditVerification alteredAt(long entryId); static AuditVerification missingBefore(long entryId); AuditChainStatus getStatus(); Optional<Long> getBrokenEntryId(); boolean isConsistent()
-AuditedTransaction | mx.uv.fei.securevault.core.audit | interface AuditedTransaction | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditedTransaction.java
 ChainInspection | mx.uv.fei.securevault.core.audit | interface ChainInspection | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/ChainInspection.java
   usa: mx.uv.fei.securevault.core.protocol.AuditFailureException
 ChainLink | mx.uv.fei.securevault.core.audit | sin tipo público | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/ChainLink.java
@@ -419,6 +466,9 @@ TotpCode | mx.uv.fei.securevault.core.domain | class TotpCode | SecureVault-Core
   api: static TotpCode of(String value); String getValue()
 Username | mx.uv.fei.securevault.core.domain | class Username | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/domain/Username.java
   api: static Username of(String value); String getValue(); boolean equals(Object other); int hashCode(); String toString()
+Main | mx.uv.fei.securevault.core | class Main | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/Main.java
+  api: static void main(String[] args)
+  usa: mx.uv.fei.securevault.core.audit.AuditChainStatus, mx.uv.fei.securevault.core.audit.AuditLogFactory, mx.uv.fei.securevault.core.audit.AuditVerification, mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.config.ConfigException, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.network.CoreServer, mx.uv.fei.securevault.core.protocol.AuditFailureException, mx.uv.fei.securevault.core.protocol.AuditServices
 ClientConnectionHandler | mx.uv.fei.securevault.core.network | class ClientConnectionHandler | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/network/ClientConnectionHandler.java
   api: ClientConnectionHandler(Socket socket, RequestHandler requestHandler, LineLimits lineLimits, LargeLineGate largeLineGate, int requestTimeoutMillis, int connectionLifetimeMillis); void run()
   usa: mx.uv.fei.securevault.core.config.LineLimits, mx.uv.fei.securevault.core.protocol.RequestHandler, mx.uv.fei.securevault.core.protocol.RequestOutcome
@@ -871,10 +921,10 @@ PasswordTest | mx.uv.fei.securevault.core.domain | class PasswordTest | SecureVa
   usa: mx.uv.fei.securevault.core.security.Secret
 RoleTest | mx.uv.fei.securevault.core.domain | class RoleTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/RoleTest.java
   api: void fromDatabaseValue_Operador_ReturnsOperator(); void fromDatabaseValue_Auditor_ReturnsAuditor(); void fromDatabaseValue_SpanishName_ReturnsRole(); void fromDatabaseValue_UnknownName_ReturnsEmpty()
-SupportingDocumentTest | mx.uv.fei.securevault.core.domain | class SupportingDocumentTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/SupportingDocumentTest.java
-  api: void of_Pdf_KeepsContent(); void of_Png_KeepsContent(); void of_Jpeg_KeepsContent(); void of_Gif_ThrowsIllegalArgument(); void of_ShorterThanMagic_ThrowsIllegalArgument(); void of_EmptyContent_ThrowsIllegalArgument(); void of_NullContent_ThrowsIllegalArgument(); void of_NullName_ThrowsIllegalArgument(); void of_LargestContent_KeepsSize(); void of_OverLargestContent_ThrowsIllegalArgument(); void of_InputChangedAfterwards_KeepsOriginal(); void getContent_CopyChanged_KeepsOriginal(); void encryptWith_AnyEncryptor_ReturnsItsResult(); void encryptWith_AnyEncryptor_ReceivesContent(); void getHash_Pdf_IsDigestOfContent(); void getName_Pdf_ReturnsName()
 SupportingDocumentsTest | mx.uv.fei.securevault.core.domain | class SupportingDocumentsTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/SupportingDocumentsTest.java
   api: void of_OneDocument_KeepsIt(); void of_ThreeDocuments_KeepsOrder(); void of_FourDocuments_ThrowsIllegalArgument(); void of_NoDocuments_ThrowsIllegalArgument(); void of_Null_ThrowsIllegalArgument(); void of_NullEntry_ThrowsIllegalArgument(); void of_TotalAtLimit_KeepsBoth(); void of_TotalOverLimit_ThrowsIllegalArgument(); void of_RepeatedName_ThrowsIllegalArgument(); void of_RepeatedNameBeforeLastDocument_ThrowsIllegalArgument(); void of_NameRepeatedInOtherCase_ThrowsIllegalArgument(); void of_NameRepeatedInOtherNormalization_ThrowsIllegalArgument(); void asList_AddDocument_ThrowsUnsupportedOperation(); void of_InputListChangedAfterwards_KeepsOriginal()
+SupportingDocumentTest | mx.uv.fei.securevault.core.domain | class SupportingDocumentTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/SupportingDocumentTest.java
+  api: void of_Pdf_KeepsContent(); void of_Png_KeepsContent(); void of_Jpeg_KeepsContent(); void of_Gif_ThrowsIllegalArgument(); void of_ShorterThanMagic_ThrowsIllegalArgument(); void of_EmptyContent_ThrowsIllegalArgument(); void of_NullContent_ThrowsIllegalArgument(); void of_NullName_ThrowsIllegalArgument(); void of_LargestContent_KeepsSize(); void of_OverLargestContent_ThrowsIllegalArgument(); void of_InputChangedAfterwards_KeepsOriginal(); void getContent_CopyChanged_KeepsOriginal(); void encryptWith_AnyEncryptor_ReturnsItsResult(); void encryptWith_AnyEncryptor_ReceivesContent(); void getHash_Pdf_IsDigestOfContent(); void getName_Pdf_ReturnsName()
 TestDocuments | mx.uv.fei.securevault.core.domain | class TestDocuments | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/TestDocuments.java
   api: static byte[] pdfContent(); static byte[] pngContent(); static byte[] pdfOfSize(int size); static SupportingDocument pdf(); static SupportingDocument pdfNamed(String name); static SupportingDocument png(); static SupportingDocument pdfOfSizeNamed(int size, String name)
 TotpCodeTest | mx.uv.fei.securevault.core.domain | class TotpCodeTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/domain/TotpCodeTest.java
@@ -1218,13 +1268,13 @@ UserRepositoryDatabaseTest | mx.uv.fei.securevault.core.user | class UserReposit
   seguridad/red: PreparedStatement, System.getenv
 
 # tablas
-orden_documentos: orden_id, indice, nombre_cifrado, hash, contenido_cifrado | sql/migraciones/002-orden-documentos.sql
-roles: id, nombre | sql/securevault.sql
-usuarios: id, usuario, rol_id, password_hash, password_sal, password_iteraciones, llave_publica, totp_secreto_cifrado, totp_ultimo_paso, intentos_fallidos, bloqueado_hasta, activo, creado_en | sql/securevault.sql
-ordenes: id, folio, solicitante_id, monto_cifrado, beneficiario_cifrado, descripcion_cifrada, firma_solicitante, fecha_creacion, estado, autorizador_id, firma_autorizador, fecha_decision | sql/securevault.sql
-orden_documentos: orden_id, indice, nombre_cifrado, hash, contenido_cifrado | sql/securevault.sql
-tokens_revocados: jti, usuario_id, expira_en, revocado_en | sql/securevault.sql
-bitacora_seguridad: id, fecha, usuario, ip_origen, accion, resultado, detalle, hash_anterior, hash_actual | sql/securevault.sql
+orden_documentos: orden_id | sql/migraciones/002-orden-documentos.sql
+roles: id | sql/securevault.sql
+usuarios: id | sql/securevault.sql
+ordenes: id | sql/securevault.sql
+orden_documentos: orden_id | sql/securevault.sql
+tokens_revocados: jti | sql/securevault.sql
+bitacora_seguridad: id | sql/securevault.sql
 
 # grants
 GRANT SELECT, INSERT ON securevault.orden_documentos TO 'securevault_app'@'127.0.0.1';

@@ -1,6 +1,6 @@
 ---
 tipo: estado
-verificado: 2026-12-11 tarde (GitHub: PR #23 en main, #27 y #28 abiertos contra main; tests del Core en el contenedor con la rama del #28)
+verificado: 2026-12-11 11:55 a. m. (GitHub: main en b264b87, PR #21 a #32 fusionados; cliente leído, no compilado; tests del Core en el contenedor con la rama del #28)
 ---
 # Estado
 
@@ -13,7 +13,7 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
 
 - Script SQL `sql/securevault.sql` con 5 tablas, usuario de menor privilegio y 5 usuarios de prueba, en `main` (PR #1) ([[base-datos]]).
 - Core (`SecureVault-Core`): TLS, HMAC del proxy, anti-replay, errores con folio, bitácora encadenada y verificación de contraseñas en `main`; LOGIN con bloqueo (D-023a) y límite de 3 MiB para el documento (D-024a) fusionados en `main` (PR #10) ([[sistemas]]). Traspaso del backend a José: `pendientes/TRASPASO-jose.md`.
-- Core, subfases de José (plan D-025j), en `feature/core-field-cipher`, con el PR #21 abierto; falta que Angel lo revise y lo fusione:
+- Core, subfases de José (plan D-025j), fusionadas en `main` (PR #21, 0e61496):
   - cifrado de campos en reposo (D-027j);
   - LOGIN con TOTP (D-028j);
   - token, LOGOUT y permisos por rol (D-029j);
@@ -23,13 +23,13 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
   - `LIST_PENDING_ORDERS` y `GET_ORDER`, que vuelven a verificar cada orden (D-037j).
   - El Core escucha en la IP de la red local (D-039j).
 - Core, dictamen y auditor (D-040a, D-041a): todo en `main` (PR #23 a #28; #24-#26 entraron dentro del #27). 1421 tests en verde en el contenedor (MySQL 8.0.46 incluido). Ajuste menor de Qodana en el PR #29.
-- Cliente JavaFX (`SecureVault-Cliente`, PR #12 de Angel Espinosa): vistas de login, MFA, operador, autorizador y auditor, navegación por rol y validación del formulario de orden y del documento. Login de demostración y sin conexión al proxy (T-05a); sin tests.
+- Cliente JavaFX (`SecureVault-Cliente`, PR #12 de Angel Espinosa): vistas de login, MFA, operador, autorizador y auditor, navegación por rol y validación del formulario de orden y del documento. PR #20 y #22 corrigieron `Username` y `Amount` y validan el usuario antes de armar la ruta del keystore. PR #32 agrega `ProxyClient` con el paquete `channel` copiado del proxy, pero ninguna vista lo usa: sigue el login de demostración (T-05a). Dos tests.
 - Lo recopilado del curso en Eminus: 25 temas con las presentaciones C01–C21 leídas (copia en `curso/material/`), 19 actividades y lo que espera el maestro, con la cita del 11/dic, 5:00 p. m., Aula 105 ([[curso]]). Extra, no requisito: Programación Segura ([[ps-curso]]).
 
 ## No existe todavía
 - Core: Hallazgos de Fable sin aplicar (T-13j). `clientIp` sin decidir (Q-01j).
-- Proxy (`SecureVault-Consola`, D-033a): completo en código. Subfases 1 y 2a en `main` (PR #13 y #14); 2b llave y anti-replay (PR #16), 3a escucha con límites por IP (PR #17), 3b pipeline y contrato de errores (PR #18, D-035a), 4 prueba de punta a punta y guía `LEEME.md` (PR #19), fusionados en `main` (72a4fb9). 217 tests en Java 21. Probado con el Core real en una PC (D-039j); sin probar en el JDK 8 de las PC ni en tres computadoras (T-12j).
-- Cliente: conexión al proxy, cifrado híbrido y MFA real (T-05a). Ya firma con su llave en el formato de D-038j, pero no manda la orden ni conserva el folio firmado. Tampoco tiene los cambios de protocolo de 5c, 5d y 6 (T-09j).
+- Proxy (`SecureVault-Consola`, D-033a): completo en código. Subfases 1 y 2a en `main` (PR #13 y #14); 2b llave y anti-replay (PR #16), 3a escucha con límites por IP (PR #17), 3b pipeline y contrato de errores (PR #18, D-035a), 4 prueba de punta a punta y guía `LEEME.md` (PR #19), fusionados en `main` (72a4fb9). 217 tests en Java 21. Probado con el Core real en una PC (D-039j); probado en JDK 8 en una PC (11/dic); sin probar en tres computadoras (T-12j).
+- Cliente: que las vistas usen `ProxyClient` (PR #32) y el MFA real (T-05a). Ya firma con su llave en el formato de D-038j, pero no manda la orden ni conserva el folio firmado. Tampoco tiene los cambios de protocolo de 5c, 5d y 6 (T-09j).
 - Documentación de ingeniería y de seguridad, y las tres pruebas (T-11j).
 
 ## Probado
@@ -41,3 +41,6 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
   - Punta a punta: un cliente de prueba pasa por el proxy y llega al Core real (D-039j).
 - Angel (11/dic, 11:32 a. m., su Mac, una sola PC): `LiveProxyPingTest` (PR #30) manda un PING cifrado al proxy real y el Core real contesta PONG. Antes de 2 min desde que arranca el proxy responde 400 (`SENT_BEFORE_RESTART`), como se esperaba.
   - Sin probar: el cliente real, tres computadoras y el JDK 8.
+- José (11/dic, 1:15 a 1:26 p. m., una PC con el JDK 8u514 de Liberica con JavaFX y MySQL 9.6 en el 3307):
+  - Suites en JDK 8: Core 1419 tests (116 se saltan sin base) y proxy 218 (1 se salta), en verde. Cliente: 8 tests con 1 error, porque `ProxyCertificateLoaderTest` no encuentra `proxy.cer`, que no está en `main`.
+  - P-01, P-02 y P-03 corridas con Core, proxy y MySQL reales, simulando las tres PC en carpetas locales fuera de los repos. Dieron lo esperado; las 10 capturas y `E-35-anti-sniffing.pcapng` están en el documento.
