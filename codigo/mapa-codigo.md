@@ -6,7 +6,7 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 119c2147309b modulos=2 java=78 tablas=5 grants=7
+huella: 621b62f3dcb7 modulos=2 java=78 tablas=5 grants=7
 
 # modulos
 SecureVault-Core 81 archivos
@@ -35,7 +35,7 @@ AuditChain | mx.uv.fei.securevault.core.audit | class AuditChain | SecureVault-C
   api: AuditChain(AuditLogRepository repository, AuditEntryHasher hasher, AuditAnchor anchor); synchronized String append(AuditLogEntry entry)
 AuditChainStatus | mx.uv.fei.securevault.core.audit | enum AuditChainStatus | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditChainStatus.java
 AuditChainVerifier | mx.uv.fei.securevault.core.audit | class AuditChainVerifier | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditChainVerifier.java
-  api: AuditChainVerifier(AuditEntryHasher hasher); AuditVerification verify(List<AuditLogRecord> records, Optional<String> anchorHash)
+  api: AuditChainVerifier(AuditEntryHasher hasher); AuditVerification verify(List<AuditLogRecord> records, Optional<String> anchorHash); AuditVerification verifyFrom(String startHash, List<AuditLogRecord> records, Optional<String> anchorHash)
 AuditEntryEncoder | mx.uv.fei.securevault.core.audit | class AuditEntryEncoder | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditEntryEncoder.java
   api: byte[] encode(AuditLogEntry entry, String previousHash)
 AuditEntryHasher | mx.uv.fei.securevault.core.audit | class AuditEntryHasher | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditEntryHasher.java
@@ -49,7 +49,7 @@ AuditLogEntry | mx.uv.fei.securevault.core.audit | class AuditLogEntry | SecureV
 AuditLogRecord | mx.uv.fei.securevault.core.audit | class AuditLogRecord | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditLogRecord.java
   api: AuditLogRecord(long id, AuditLogEntry entry, String previousHash, String currentHash); long getId(); AuditLogEntry getEntry(); String getPreviousHash(); String getCurrentHash()
 AuditLogRepository | mx.uv.fei.securevault.core.audit | class AuditLogRepository | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditLogRepository.java
-  api: AuditLogRepository(DatabaseConnectionFactory connectionFactory); Optional<String> findLatestHash(); void insert(AuditLogEntry entry, String previousHash, String currentHash); List<AuditLogRecord> findAll()
+  api: AuditLogRepository(DatabaseConnectionFactory connectionFactory); Optional<AuditLogRecord> findLatestRecord(); void insert(AuditLogEntry entry, String previousHash, String currentHash); List<AuditLogRecord> findAll()
   usa: mx.uv.fei.securevault.core.data.DatabaseConnectionFactory
   seguridad/red: PreparedStatement
 AuditResult | mx.uv.fei.securevault.core.audit | enum AuditResult | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/audit/AuditResult.java
@@ -135,11 +135,11 @@ Secret | mx.uv.fei.securevault.core.security | class Secret | SecureVault-Core/s
 AuditAnchorTest | mx.uv.fei.securevault.core.audit | class AuditAnchorTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditAnchorTest.java
   api: void readLatestHash_MissingFile_ReturnsEmpty(); void saveLatestHash_TwoSaves_KeepsLastHash()
 AuditChainDatabaseTest | mx.uv.fei.securevault.core.audit | class AuditChainDatabaseTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditChainDatabaseTest.java
-  api: void connect(); void restore(); void append_ThreeEntries_KeepsChainIntact(); void append_AnyEntry_StoresHashAsLatest(); void findAll_ReadInOtherDefaultZone_ReadsSameInstant(); void requestRejected_AnyRequest_AppendsRejectedAction()
+  api: void connect(); void restore(); void append_ThreeEntries_KeepsOwnEntriesIntact(); void append_AnyEntry_StoresHashAsLatest(); void append_AccentedDetailOverLimit_KeepsOwnEntriesIntact(); void append_AnchorOneEntryBehind_AppendsEntry(); void append_AnchorNotInChain_ThrowsIllegalStateException(); void append_EmptyAnchorFile_ThrowsIllegalStateException(); void append_AnchorDeletedWithEntries_ThrowsIllegalStateException(); void findLatestRecord_EntryWithoutUser_ReadsEmptyUser(); void findLatestRecord_ReadInOtherDefaultZone_ReadsSameInstant(); void requestRejected_AnyRequest_AppendsRejectedAction(); void auditChainVerified_AlteredChain_RecordsFailure()
   usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.data.DatabaseConnectionFactory, mx.uv.fei.securevault.core.protocol.ErrorCategory, mx.uv.fei.securevault.core.protocol.TestProxySigner
   seguridad/red: System.getenv
 AuditChainVerifierTest | mx.uv.fei.securevault.core.audit | class AuditChainVerifierTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditChainVerifierTest.java
-  api: void verify_IntactChainWithAnchor_ReturnsIntact(); void verify_AlteredDetail_ReportsAlteredEntryId(); void verify_MiddleEntryDeleted_ReportsNextEntryId(); void verify_FirstEntryDeleted_ReportsNewFirstEntryId(); void verify_LastEntryDeleted_ReportsEntriesMissingAtEnd(); void verify_TableEmptiedWithAnchor_ReportsEntriesMissingAtEnd(); void verify_RecordsWithoutAnchor_ReportsAnchorMissing(); void verify_EmptyTableWithoutAnchor_ReturnsIntact()
+  api: void verify_IntactChainWithAnchor_ReturnsIntact(); void verify_AlteredDetail_ReportsAlteredEntryId(); void verify_MiddleEntryDeleted_ReportsNextEntryId(); void verify_FirstEntryDeleted_ReportsNewFirstEntryId(); void verify_LastEntryDeleted_ReportsEntriesMissingAtEnd(); void verify_TableEmptiedWithAnchor_ReportsEntriesMissingAtEnd(); void verify_AnchorOneEntryBehind_ReportsAnchorBehind(); void verifyFrom_SuffixOfChain_ReturnsIntact(); void verify_RecordsWithoutAnchor_ReportsAnchorMissing(); void verify_EmptyTableWithoutAnchor_ReturnsIntact()
 AuditEntryEncoderTest | mx.uv.fei.securevault.core.audit | class AuditEntryEncoderTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditEntryEncoderTest.java
   api: void encode_AbsentUserAndEmptyUser_ProduceDifferentBytes(); void encode_CharacterShiftedBetweenFields_ProducesDifferentBytes()
 AuditEntryHasherTest | mx.uv.fei.securevault.core.audit | class AuditEntryHasherTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditEntryHasherTest.java
@@ -147,7 +147,7 @@ AuditEntryHasherTest | mx.uv.fei.securevault.core.audit | class AuditEntryHasher
   usa: mx.uv.fei.securevault.core.security.MessageAuthenticator
   seguridad/red: SecretKeySpec
 AuditLogEntryTest | mx.uv.fei.securevault.core.audit | class AuditLogEntryTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/AuditLogEntryTest.java
-  api: void constructor_DetailWithLineBreaks_ReplacesThemWithSpaces(); void constructor_LongDetail_TruncatesToMaximum(); void constructor_NanosecondTimestamp_TruncatesToMilliseconds(); void constructor_DeniedResult_StoresDatabaseValue()
+  api: void constructor_DetailWithLineBreaks_ReplacesThemWithSpaces(); void constructor_LongDetail_TruncatesToMaximum(); void constructor_LongUser_TruncatesToMaximum(); void constructor_LongSourceIp_TruncatesToMaximum(); void constructor_LongEmojiDetail_KeepsWholeCodePoints(); void constructor_NanosecondTimestamp_TruncatesToMilliseconds(); void constructor_DeniedResult_StoresDatabaseValue()
 TestAuditEntries | mx.uv.fei.securevault.core.audit | class TestAuditEntries | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/audit/TestAuditEntries.java
   api: static SecretKey key(); static AuditLogEntry entryWithDetail(String detail); static List<AuditLogRecord> chainOf(int size)
   usa: mx.uv.fei.securevault.core.protocol.TestProxySigner
