@@ -9,7 +9,7 @@ Regla obligatoria del equipo para todo el código (D-009a). Fuente: `diseno/esta
 ## Nombrado (§3)
 - Todo en inglés, descriptivo (D-008a).
 - Variables: lowerCamelCase; nada de una letra salvo contador de un ciclo simple; colecciones en plural (`userOrders`, no `orderList`); una variable por línea; booleanos con `is`/`has`/`can`/`should`.
-- Métodos: lowerCamelCase que diga su propósito; **máximo 3 parámetros**, si se necesitan más van en un DTO.
+- Métodos: lowerCamelCase que diga su propósito; **máximo 3 parámetros**, si se necesitan más van en un DTO. **Los constructores no tienen límite** (D-011a).
 - Constantes: `SCREAMING_SNAKE_CASE` y siempre `static final`.
 - Clases: PascalCase, sustantivo en singular, sin acrónimos salvo los conocidos (URL, HTML, DAO).
 - Interfaces: adjetivos `-able`/`-ible`, o sustantivo si es un rol (`UserRepository`, no `IUser`).
