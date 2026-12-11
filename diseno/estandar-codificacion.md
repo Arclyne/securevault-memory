@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (convención de ramas y commits agregada; PDF "Estándar de Codificación" v2 de Angel Aguilar y José Prior, leído completo; aplicado al Core en la rama fase-2-core)
+verificado: 2026-12-11 (SRP y complejidad ≤10 agregados, D-012a; convención de ramas y commits agregada; PDF "Estándar de Codificación" v2 de Angel Aguilar y José Prior, leído completo; aplicado al Core en la rama fase-2-core)
 ---
 # Estándar de codificación
 
@@ -51,6 +51,11 @@ Prohibido `System.out.println`; se usa el Logger con niveles INFO, WARN y ERROR 
 
 ## Inyección de dependencias y módulos (§9, §12)
 - El PDF usa un contenedor propio (`mx.uv.fei.config.annotation.etiquette` con `@Component`, `@Inject`, `@Provide`) y submódulos de infraestructura agnósticos con genéricos `<T>`.
+
+## Diseño de clases y métodos (no está en el PDF; D-012a)
+- **Responsabilidad única (SRP):** cada clase tiene una sola razón para cambiar. Si una clase mezcla dos trabajos (p. ej., leer y validar la configuración y además guardar los valores), se divide (`AppConfigLoader` carga y valida; `AppConfig` solo guarda).
+- **Complejidad ciclomática máxima de 10 por método** (McCabe). Se mide con `lizard -l java src/main` (`pip install lizard`); un método que pase de 10 se divide en métodos privados con nombre propio.
+- Medido el 11/dic en el Core (subfases 1 y 2): máximo 5 (`Main.main`).
 
 ## Ramas y commits (no está en el PDF; D-010a)
 - Ramas con **Conventional Branch** (conventional-branch.github.io): `main` es la rama estable; el trabajo va en `feature/`, `bugfix/`, `hotfix/`, `release/` o `chore/` seguido de una descripción en inglés, minúsculas y kebab-case (`feature/core-tls-socket`). Cada rama entra a `main` por PR.

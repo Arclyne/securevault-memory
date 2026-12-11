@@ -6,10 +6,10 @@ fuente: mapa_codigo.py generado=2026-12-11
 # Mapa del código (generado: no editar a mano)
 
 # huella
-huella: 63232b06c660 modulos=2 java=18 tablas=5 grants=7
+huella: 6e5b54010d39 modulos=2 java=20 tablas=5 grants=7
 
 # modulos
-SecureVault-Core 21 archivos
+SecureVault-Core 23 archivos
 sql 1 archivos
 
 # paquetes
@@ -23,9 +23,11 @@ SecureVault-Core:mx.uv.fei.securevault.core.protocol
 ## SecureVault-Core
 Main | mx.uv.fei.securevault.core | class Main | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/Main.java
   api: static void main(String[] args)
-  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.ConfigException, mx.uv.fei.securevault.core.data.DatabaseConnection, mx.uv.fei.securevault.core.network.CoreServer, mx.uv.fei.securevault.core.network.TlsSetupException
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader, mx.uv.fei.securevault.core.config.ConfigException, mx.uv.fei.securevault.core.data.DatabaseConnection, mx.uv.fei.securevault.core.network.CoreServer, mx.uv.fei.securevault.core.network.TlsSetupException
 AppConfig | mx.uv.fei.securevault.core.config | class AppConfig | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/config/AppConfig.java
-  api: AppConfig(String serverHost, int serverPort, String keystorePath, char[] keystorePassword, int threadCount, int maxLineBytes, int readTimeoutMillis, String databaseUrl, String databaseUser, char[] databasePassword); static AppConfig load(String filePath); static AppConfig load(String filePath, Function<String, String> environment); String getServerHost(); int getServerPort(); String getKeystorePath(); char[] copyKeystorePassword(); int getThreadCount(); int getMaxLineBytes(); int getReadTimeoutMillis(); String getDatabaseUrl(); String getDatabaseUser(); char[] copyDatabasePassword(); void clearKeystorePassword(); void clearSecrets()
+  api: AppConfig(String serverHost, int serverPort, String keystorePath, char[] keystorePassword, int threadCount, int maxLineBytes, int readTimeoutMillis, String databaseUrl, String databaseUser, char[] databasePassword); String getServerHost(); int getServerPort(); String getKeystorePath(); char[] copyKeystorePassword(); int getThreadCount(); int getMaxLineBytes(); int getReadTimeoutMillis(); String getDatabaseUrl(); String getDatabaseUser(); char[] copyDatabasePassword(); void clearKeystorePassword(); void clearSecrets()
+AppConfigLoader | mx.uv.fei.securevault.core.config | class AppConfigLoader | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/config/AppConfigLoader.java
+  api: static AppConfig load(String filePath); static AppConfig load(String filePath, Function<String, String> environment)
 ConfigException | mx.uv.fei.securevault.core.config | class ConfigException | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/config/ConfigException.java
   api: ConfigException(String message); ConfigException(String message, Throwable cause)
 DatabaseConnection | mx.uv.fei.securevault.core.data | class DatabaseConnection | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/data/DatabaseConnection.java
@@ -53,11 +55,13 @@ Action | mx.uv.fei.securevault.core.protocol | enum Action | SecureVault-Core/sr
 RequestHandler | mx.uv.fei.securevault.core.protocol | class RequestHandler | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/RequestHandler.java
   api: String handle(String requestLine); String buildErrorResponse()
 ResponseStatus | mx.uv.fei.securevault.core.protocol | enum ResponseStatus | SecureVault-Core/src/main/java/mx/uv/fei/securevault/core/protocol/ResponseStatus.java
+AppConfigLoaderTest | mx.uv.fei.securevault.core.config | class AppConfigLoaderTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/config/AppConfigLoaderTest.java
+  api: void load_ValidFile_ReadsServerHost(); void load_MissingHost_UsesLoopbackHost(); void load_ValidFile_ReadsServerPort(); void load_ValidFile_ReadsKeystorePath(); void load_ValidEnvironment_ReadsKeystorePassword(); void load_ValidFile_ReadsThreadCount(); void load_ValidFile_ReadsMaxLineBytes(); void load_ValidFile_ConvertsReadTimeoutToMillis(); void load_MissingLimits_UsesDefaultReadTimeout(); void load_ValidFile_ReadsDatabaseUrl(); void load_ValidFile_ReadsDatabaseUser(); void load_ValidEnvironment_ReadsDatabasePassword(); void load_MissingDatabasePasswordVariable_ThrowsConfigException(); void load_EmptyDatabasePasswordVariable_ThrowsConfigException(); void load_MissingKeystorePasswordVariable_ThrowsConfigException(); void load_MissingKeystorePath_ThrowsConfigException(); void load_MissingFile_ThrowsConfigException(); void load_NonNumericPort_ThrowsConfigException(); void load_PortOutOfRange_ThrowsConfigException(); void load_ZeroThreads_ThrowsConfigException(); void load_NonNumericMaxLineBytes_ThrowsConfigException(); void load_NonMysqlUrl_ThrowsConfigException(); void load_MissingDatabaseUser_ThrowsConfigException()
 AppConfigTest | mx.uv.fei.securevault.core.config | class AppConfigTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/config/AppConfigTest.java
-  api: void load_ValidFile_ReadsServerHost(); void load_MissingHost_UsesLoopbackHost(); void load_ValidFile_ReadsServerPort(); void load_ValidFile_ReadsKeystorePath(); void load_ValidEnvironment_ReadsKeystorePassword(); void load_ValidFile_ReadsThreadCount(); void load_ValidFile_ReadsMaxLineBytes(); void load_ValidFile_ConvertsReadTimeoutToMillis(); void load_MissingLimits_UsesDefaultReadTimeout(); void load_ValidFile_ReadsDatabaseUrl(); void load_ValidFile_ReadsDatabaseUser(); void load_ValidEnvironment_ReadsDatabasePassword(); void load_MissingDatabasePasswordVariable_ThrowsConfigException(); void load_EmptyDatabasePasswordVariable_ThrowsConfigException(); void load_MissingKeystorePasswordVariable_ThrowsConfigException(); void load_MissingKeystorePath_ThrowsConfigException(); void load_MissingFile_ThrowsConfigException(); void load_NonNumericPort_ThrowsConfigException(); void load_PortOutOfRange_ThrowsConfigException(); void load_ZeroThreads_ThrowsConfigException(); void load_NonNumericMaxLineBytes_ThrowsConfigException(); void load_NonMysqlUrl_ThrowsConfigException(); void load_MissingDatabaseUser_ThrowsConfigException(); void clearSecrets_LoadedConfig_ZeroesDatabasePassword(); void clearSecrets_LoadedConfig_ZeroesKeystorePassword(); void clearKeystorePassword_LoadedConfig_ZeroesKeystorePassword(); void clearKeystorePassword_LoadedConfig_KeepsDatabasePassword(); void copyDatabasePassword_CopyModified_KeepsStoredPassword(); void constructor_SourcePasswordCleared_KeepsOwnCopy()
+  api: void clearSecrets_StoredPasswords_ZeroesDatabasePassword(); void clearSecrets_StoredPasswords_ZeroesKeystorePassword(); void clearKeystorePassword_StoredPasswords_ZeroesKeystorePassword(); void clearKeystorePassword_StoredPasswords_KeepsDatabasePassword(); void copyDatabasePassword_CopyModified_KeepsStoredPassword(); void constructor_SourcePasswordCleared_KeepsOwnCopy()
 DatabaseConnectionTest | mx.uv.fei.securevault.core.data | class DatabaseConnectionTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/data/DatabaseConnectionTest.java
   api: static void loadConfig(); static void clearSecrets(); void open_ValidCredentials_ReadsThreeRoles(); void open_ValidCredentials_UsesTlsSession()
-  usa: mx.uv.fei.securevault.core.config.AppConfig
+  usa: mx.uv.fei.securevault.core.config.AppConfig, mx.uv.fei.securevault.core.config.AppConfigLoader
   seguridad/red: PreparedStatement, System.getenv
 CoreServerTest | mx.uv.fei.securevault.core.network | class CoreServerTest | SecureVault-Core/src/test/java/mx/uv/fei/securevault/core/network/CoreServerTest.java
   api: static void startServer(); static void stopServer(); void serve_PingRequest_RespondsPong(); void serve_OversizedLine_RespondsError(); void serve_TlsClient_NegotiatesModernProtocol()

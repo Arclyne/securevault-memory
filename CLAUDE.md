@@ -18,6 +18,7 @@ Este vault es la fuente de verdad del proyecto final **SecureVault** (Aspectos d
 | cada control de seguridad y su estado; matriz OWASP | `diseno/seguridad.md` |
 | tablas y usuario de menor privilegio | `diseno/base-datos.md` |
 | cómo se escribe el código (estándar obligatorio) | `diseno/estandar-codificacion.md` |
+| nombres con lenguaje del dominio y glosario inglés↔español (**propuesta, sin aprobar**) | `diseno/convencion-nombres-dominio.md` |
 | entregables, pruebas y evidencias | `diseno/entregables.md` |
 | qué vimos en clase y cómo trabaja el maestro | `curso/curso.md`, `curso/contenido/`, `curso/actividades/`, `curso/material/` |
 | buenas prácticas extra (otro curso, **no es requisito**; avisar a Angel antes de usarlas) | `curso-programacion-segura/ps-curso.md` |
@@ -59,7 +60,7 @@ Buscar en todo: `grep -rn "texto" --include=*.md --exclude-dir=archivo .`
 - Java JDK 8 (sin `var`, records ni APIs posteriores), JavaFX, consola, sockets, MySQL (E-39).
 - Secretos nunca en `String` ni en el repo: `char[]`/`byte[]` + `Arrays.fill` (E-15); PSK desde variable de entorno (E-19).
 - Solo PreparedStatement (E-12).
-- **Estándar de codificación obligatorio** (D-009a): seguir `diseno/estandar-codificacion.md` en todo el código (SESE, sin valores mágicos, SQL en constantes `SQL_`, máx. 3 parámetros en métodos (constructores sin límite, D-011a), Logger y no `System.out`, imports sin comodines, `catch (… e)`, sin `Exception` genérica). Tests: sufijo `Test`, `metodo_Estado_Resultado`, patrón AAA y **un assert por test**.
+- **Estándar de codificación obligatorio** (D-009a): seguir `diseno/estandar-codificacion.md` en todo el código (SESE, sin valores mágicos, SQL en constantes `SQL_`, máx. 3 parámetros en métodos (constructores sin límite, D-011a), Logger y no `System.out`, imports sin comodines, `catch (… e)`, sin `Exception` genérica, **SRP** y **complejidad ciclomática ≤ 10 por método**, D-012a). Tests: sufijo `Test`, `metodo_Estado_Resultado`, patrón AAA y **un assert por test**.
 - **Ramas y commits** (D-010a): Conventional Branch (`feature/…`, `bugfix/…`, `hotfix/…`, `release/…`, `chore/…` en inglés kebab-case; `main` estable, se entra por PR) y Conventional Commits (`feat(core): …`). Detalle en `diseno/estandar-codificacion.md`.
 - **Código en inglés** (D-008a): paquetes, clases, métodos, variables, constantes, claves de configuración y tests. En español solo las tablas y columnas de MySQL (las nombra el PDF) y los mensajes que ve el usuario.
 - **Verificar con tests de JUnit 5.10.x** (D-008a), no desde el `Main`; los que usan MySQL se saltan con `Assumptions` si falta `SV_DB_PASSWORD`.
