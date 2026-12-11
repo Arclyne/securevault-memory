@@ -19,7 +19,7 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
 
 ## No existe todavía
 - Core: autorizar o rechazar órdenes (6c, T-06j) y auditor (7, T-07j).
-- Proxy (`SecureVault-Consola`, D-033a): solo la subfase 1, reenvío firmado al Core (PR #13, sin fusionar); faltan el híbrido, la escucha con límites y la prueba de punta a punta (T-08j).
+- Proxy (`SecureVault-Consola`, D-033a): subfase 1, reenvío firmado al Core, en `main` (PR #13); clases del híbrido en el PR #14 (D-034a); faltan la llave del proxy y el anti-replay, la escucha con límites y la prueba de punta a punta (T-08j).
 - Cliente: conexión al proxy, cifrado híbrido, llave RSA en keystore local, firma de órdenes y MFA real (T-05a); tampoco tiene los cambios de protocolo de 5c, 5d y 6 (T-09j).
 - Documentación de ingeniería y de seguridad, y las tres pruebas (T-11j).
 
