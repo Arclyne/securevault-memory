@@ -19,7 +19,7 @@ El cliente solo conoce la dirección del proxy (E-09, E-16).
 
 ## Módulos (nombres del maestro)
 - `SecureVault-Cliente`: JavaFX, tres perfiles (E-04, E-06, E-07), MFA con teclado virtual (E-14), Read-Once Objects (E-15), llaves locales del usuario (E-13).
-- `SecureVault-Consola`: proxy/firewall de consola: rate limiting (E-17), trama máxima (E-18), firma HMAC (E-19).
+- `SecureVault-Consola`: proxy/firewall de consola: rate limiting (E-17), trama máxima (E-18), firma HMAC (E-19). Se construirá como segundo programa dentro del proyecto del Core, en su propio proceso (D-026j).
 - `SecureVault-Core`: servidor de consola: valida HMAC, token, permisos, primitivas de dominio, firma RSA, cifra en reposo, bitácora (E-20…E-26).
 - MySQL: ver [[base-datos]].
 

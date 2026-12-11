@@ -14,6 +14,7 @@ Cada tarea es un archivo en `pendientes/tareas/`.
 Valen hasta que Angel o José las cambien.
 - Estructura del vault copiada de `Arclyne/pinguino-memory` (D-001a).
 - Carpetas del repo de código y ruta local en `.codigo` (D-003a).
+- Las de cada subfase del Core de José están en su decisión, en la línea "Claude eligió" (D-025j a D-032j).
 
 ## Fases
 1. Contexto: vault + curso de Eminus (hecho, con material leído).

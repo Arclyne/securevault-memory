@@ -9,7 +9,7 @@ Fecha: **11 de diciembre de 2026** (E-40). Una fila por entregable; se marca cua
 | Entregable | Requisito | Dónde vive | Estado |
 |---|---|---|---|
 | Script de BD con datos | E-27…E-29, E-40 | `sql/securevault.sql` (en `main`, PR #1) | hecho |
-| Código Cliente / Consola / Core | E-13…E-26 | repo de código | falta |
+| Código Cliente / Consola / Core | E-13…E-26 | repo de código | en curso: Core hasta `CREATE_ORDER` ([[ESTADO]]); proxy y conexión del cliente faltan |
 | Diagrama de casos de uso | E-30 | por definir | falta |
 | Descripción de casos de uso | E-31 | por definir | falta |
 | Diagramas de secuencia | E-32 | por definir | falta |

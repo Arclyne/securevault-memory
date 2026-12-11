@@ -10,6 +10,7 @@ Angel cerró su sesión el 11/dic y pidió dejarle a José (clave `jose`) lo que
 - `main` tiene: script SQL (PR #1), Core con TLS, HMAC del proxy, anti-replay, errores con folio, bitácora encadenada (fases 1 a 4b) y verificación de contraseñas (5a, PR #9).
 - **PR #10 fusionado en `main`** (11/dic): LOGIN con bloqueo progresivo (5b, D-023a) y línea de 3 MiB con compuerta para líneas grandes (PR #11, D-024a). Qodana solo repite avisos conocidos (`Optional` en campos, que Angel decidió conservar).
 - **Revisión del 11/dic, 7 a. m.:** desde el traspaso no hay commits, ramas ni PRs de José en el código ni en el vault. Hay una rama `feature/security-client-validation` sin commits propios (igual a `main`). Angel Espinosa fusionó el cliente (PR #12): pantallas y validación, con login de demostración y sin conexión (T-05a). Para que el cliente funcione hacen falta, en este orden, el proxy (punto 5), la 5c y la 5d.
+- **Avance de José (11/dic, 8 a. m.):** Base, 5c, 5d, 6a y 6b1 con commit en `feature/core-field-cipher` y la 6b2 terminada sin commit; sin push (D-025j a D-032j, T-10j). Siguen 6c (T-06j), 7 (T-07j) y el proxy (T-08j).
 - Detalle de cada paquete: [[sistemas]]. Estado de cada control: [[seguridad]]. Pendientes: `python3 herramientas/ver.py tareas` (T-03a, T-04a, T-05a).
 
 ## Lo que falta del backend (en este orden, plan de D-022a)
