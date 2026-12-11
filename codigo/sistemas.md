@@ -1,6 +1,6 @@
 ---
 tipo: referencia
-verificado: 2026-12-11 (rama `feature/core-audit-wiring`, PR #8 sobre main con la 4a; 204 tests contra MySQL 8.0.46)
+verificado: 2026-12-11 (main con las fases 1 a 4b, PR #8 fusionado; 204 tests contra MySQL 8.0.46)
 ---
 # Qué hace cada parte del código
 
