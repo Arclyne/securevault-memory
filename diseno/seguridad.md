@@ -21,7 +21,7 @@ Una fila por control exigido. `estado`: falta / hecho / probado. Se actualiza al
 | Segregación: el solicitante no aprueba lo suyo | E-05, E-22 | Core, script SQL | CHECK en MySQL probado; Core falta |
 | Primitivas de dominio inmutables | E-23 | Core | falta |
 | Cifrado de campos sensibles en reposo | E-25 | Core | falta |
-| Bitácora encadenada con SHA-256 y auditor | E-07, E-26, E-36 | Core, Cliente auditor | falta |
+| Bitácora encadenada con HMAC-SHA256 y auditor (D-019a) | E-07, E-26, E-36 | Core, Cliente auditor | Core: cadena, ancla y verificador probados (`AuditChainVerifierTest`, `AuditChainDatabaseTest`, PR #7 sin fusionar); falta conectarla a las peticiones (4b) y el cliente auditor. Pendiente de OK: Fable halló que un `append` tras borrar la cola sobrescribe el ancla y oculta el borrado |
 | Errores al cliente por categoría con folio; causa solo en el log (D-016a) | OWASP A09 (no es E-NN) | Core | probado (`RequestHandlerTest`, PR #3) |
 | PreparedStatement + usuario de menor privilegio | E-12, E-28, E-29 | Core, script SQL | usuario de menor privilegio probado; PreparedStatement falta (Core) |
 
