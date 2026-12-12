@@ -1,6 +1,6 @@
 ---
 tipo: estado
-verificado: 2026-12-11 5:32 p. m. (Angel: prueba en vivo entre 2 PCs y migraciones 002 y 003 aplicadas)
+verificado: 2026-12-11 7:00 p. m. (José: P-01 a P-03 por la red entre 2 PCs; documento en 573f5a7; cliente en main fd0ef7e)
 ---
 # Estado
 
@@ -29,8 +29,8 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
 ## No existe todavía
 - Core: Hallazgos de Fable sin aplicar (T-13j). `clientIp` sin decidir (Q-01j).
 - Proxy (`SecureVault-Consola`, D-033a): completo en código. Subfases 1 y 2a en `main` (PR #13 y #14); 2b llave y anti-replay (PR #16), 3a escucha con límites por IP (PR #17), 3b pipeline y contrato de errores (PR #18, D-035a), 4 prueba de punta a punta y guía `LEEME.md` (PR #19), fusionados en `main` (72a4fb9). 217 tests en Java 21. Probado con el Core real en una PC (D-039j); probado en JDK 8 en una PC (11/dic); sin probar en tres computadoras (T-12j).
-- Cliente: pantallas del autorizador (LIST_PENDING_ORDERS, GET_ORDER, DECIDE_ORDER) y del auditor (LIST_AUDIT_LOG, VERIFY_INTEGRITY), en sus hilos. El login y crear orden ya están en main (PR #33, #34 y #36). Sin probar en la Mac del usuario.
-- Documentación de ingeniería y de seguridad, y las tres pruebas (T-11j). Capturas de P-01 y P-02 desde la computadora del servidor: T-14j, la lleva Angel.
+- Cliente: sin probar en la Mac del usuario.
+- Documentación de ingeniería y de seguridad (T-11j): faltan SD-2 a SD-6 regenerados en EA y el PDF compilado con ellos. Las tres pruebas ya están en el documento.
 - Motivo al autorizar o rechazar: ni la pantalla del autorizador ni el Core lo tienen; se ve después de la demo si el PDF lo pide (Q-02a).
 
 ## Probado
@@ -46,3 +46,4 @@ Esta nota solo cambia cuando cambia lo que existe. Lo que se mueve cada sesión 
   - Suites en JDK 8: Core 1419 tests (116 se saltan sin base) y proxy 218 (1 se salta), en verde. Cliente: 8 tests con 1 error, porque `ProxyCertificateLoaderTest` no encuentra `proxy.cer`, que no está en `main`.
   - P-01, P-02 y P-03 corridas con Core, proxy y MySQL reales, simulando las tres PC en carpetas locales fuera de los repos. Dieron lo esperado; las 10 capturas y `E-35-anti-sniffing.pcapng` están en el documento.
 - Angel (11/dic, tarde): prueba en vivo entre 2 PCs, con el cliente en Windows y el proxy y el Core en la Mac de Angel: funcionó. También se aplicaron las migraciones 002 y 003 en la base del servidor. Sin probar: tres computadoras separadas.
+- José y Angel (11/dic, 17:19 a 18:39, 2 PCs: cliente JavaFX en Windows `10.159.83.192`; proxy, Core y MySQL en la Mac de Angel `10.159.83.154`): P-01, P-02 y P-03 en vivo, con las pantallas de operador, autorizador y auditor de `main`. Desde el cliente solo responde el 9500 del proxy. Detalle en [[entregables]].
